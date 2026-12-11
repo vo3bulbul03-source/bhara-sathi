@@ -1,0 +1,1547 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Bhara Sathi — ভাড়া সাথী</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Archivo:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      * { box-sizing: border-box; }
+      :root {
+        --bg: #f3efe6;
+        --surface: #fffdf7;
+        --surface-2: #ece7d8;
+        --ink: #1c2a21;
+        --muted: #5f6f63;
+        --line: #d9d2bf;
+        --accent: #14532d;
+        --accent-ink: #ffffff;
+        --accent-soft: #dcead9;
+        --gold: #a16207;
+        --gold-soft: #f7ead0;
+        --red: #b3352b;
+        --red-soft: #f9e3df;
+        --blue: #1d4e6b;
+        --blue-soft: #ddebf2;
+        --shadow: 0 1px 2px rgba(28,42,33,.07), 0 8px 24px rgba(28,42,33,.06);
+        --radius: 12px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f1511;
+          --surface: #18211a;
+          --surface-2: #212c23;
+          --ink: #e9efe7;
+          --muted: #9db1a2;
+          --line: #33402f;
+          --accent: #2f7d46;
+          --accent-ink: #f2fbf3;
+          --accent-soft: #22392a;
+          --gold: #d9a83e;
+          --gold-soft: #3a2f16;
+          --red: #e0786d;
+          --red-soft: #3d211d;
+          --blue: #7db8d6;
+          --blue-soft: #1d303c;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+        }
+      }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      a { color: var(--accent); }
+      .layout { display: flex; min-height: 100vh; }
+
+      /* ---------- Sidebar ---------- */
+      .sidebar {
+        width: 248px; flex: 0 0 248px;
+        background: var(--accent);
+        color: #eaf5ec;
+        display: flex; flex-direction: column;
+        position: sticky; top: 0; height: 100vh;
+        padding: 20px 14px;
+      }
+      .brand { padding: 2px 8px 16px; border-bottom: 1px solid rgba(255,255,255,.18); margin-bottom: 14px; }
+      .brand .bn { font-family: "Archivo", "Hind Siliguri", sans-serif; font-weight: 800; font-size: 26px; letter-spacing: .2px; color: #fff; }
+      .brand .tag { font-size: 13px; color: #bcd8c0; margin-top: 2px; }
+      .nav { display: flex; flex-direction: column; gap: 4px; }
+      .nav button {
+        display: flex; align-items: center; gap: 10px;
+        background: transparent; border: 0; color: #dcefe0;
+        font: inherit; font-size: 15.5px; font-weight: 500;
+        padding: 9px 10px; border-radius: 9px; cursor: pointer; text-align: left; width: 100%;
+      }
+      .nav button svg { flex: 0 0 20px; opacity: .9; }
+      .nav button:hover { background: rgba(255,255,255,.12); }
+      .nav button.active { background: #fff; color: var(--accent); font-weight: 700; }
+      .nav button.active svg { opacity: 1; }
+      .side-foot { margin-top: auto; padding: 12px 8px 2px; border-top: 1px solid rgba(255,255,255,.18); font-size: 12.5px; color: #bcd8c0; }
+      .side-controls { display: flex; gap: 8px; margin-top: 10px; }
+      .side-controls select {
+        flex: 1; background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.25);
+        border-radius: 8px; font: inherit; font-size: 14px; padding: 4px 8px;
+      }
+      .side-controls select option { color: #1c2a21; }
+
+      /* ---------- Main ---------- */
+      .main { flex: 1; min-width: 0; padding: 26px 28px 60px; }
+      .wrap { max-width: 1080px; margin: 0 auto; }
+      .page-head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-bottom: 20px; }
+      .page-head h1 { font-family: "Archivo", "Hind Siliguri", sans-serif; font-size: 30px; font-weight: 800; margin: 0; line-height: 1.15; }
+      .page-head .sub { color: var(--muted); font-size: 15px; margin-top: 3px; }
+      .head-actions { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+      .btn {
+        display: inline-flex; align-items: center; gap: 7px;
+        background: var(--accent); color: var(--accent-ink);
+        border: 1px solid var(--accent); border-radius: 9px;
+        font: inherit; font-size: 15px; font-weight: 600;
+        padding: 7px 14px; cursor: pointer; text-decoration: none; min-height: 2.25rem;
+      }
+      .btn:hover { filter: brightness(1.08); }
+      .btn.ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
+      .btn.ghost:hover { border-color: var(--muted); filter: none; }
+      .btn.danger { background: var(--surface); color: var(--red); border-color: var(--line); }
+      .btn.small { padding: 4px 10px; font-size: 13.5px; min-height: 2rem; border-radius: 7px; }
+      .btn:disabled { opacity: .5; cursor: default; }
+
+      input[type="text"], input[type="number"], input[type="tel"], input[type="month"], input[type="date"], select, textarea {
+        font: inherit; font-size: 15px; color: var(--ink);
+        background: var(--surface); border: 1px solid var(--line); border-radius: 9px;
+        padding: 7px 10px; width: 100%;
+      }
+      input:focus, select:focus, textarea:focus, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+      label.f { display: block; font-size: 13.5px; font-weight: 600; color: var(--muted); margin-bottom: 12px; }
+      label.f input, label.f select, label.f textarea { margin-top: 4px; color: var(--ink); font-weight: 400; }
+
+      /* ---------- Cards & stats ---------- */
+      .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+      .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); }
+      .stat .k { font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+      .stat .v { font-family: "Archivo", sans-serif; font-size: 27px; font-weight: 800; margin-top: 4px; }
+      .stat .d { font-size: 13px; color: var(--muted); margin-top: 2px; }
+      .stat.green .v { color: var(--accent); }
+      .stat.red .v { color: var(--red); }
+
+      .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; margin-bottom: 16px; }
+      .card h2 { font-size: 18px; font-weight: 700; margin: 0 0 4px; }
+      .card h3 { font-size: 16px; font-weight: 700; margin: 0 0 4px; }
+      .card .hint { color: var(--muted); font-size: 14px; }
+      .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
+      .card-head h2, .card-head h3 { margin: 0; }
+      .card-head .spacer { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+
+      .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+      /* ---------- Lists / rows ---------- */
+      .row-item { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 13px 4px; border-top: 1px solid var(--line); }
+      .row-item:first-child { border-top: 0; }
+      .row-item .grow { flex: 1; min-width: 180px; }
+      .row-item .title { font-weight: 600; font-size: 16px; }
+      .row-item .meta { color: var(--muted); font-size: 13.5px; }
+      .row-item .amt { font-family: "Archivo", sans-serif; font-weight: 700; font-size: 17px; text-align: right; }
+      .row-item .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+      .pill { display: inline-block; font-size: 12.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; vertical-align: middle; }
+      .pill.paid { background: var(--accent-soft); color: var(--accent); }
+      .pill.partial { background: var(--gold-soft); color: var(--gold); }
+      .pill.unpaid { background: var(--red-soft); color: var(--red); }
+      .pill.info { background: var(--blue-soft); color: var(--blue); }
+      .pill.grey { background: var(--surface-2); color: var(--muted); }
+
+      .bar { height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; margin-top: 8px; }
+      .bar > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+
+      table.tbl { width: 100%; border-collapse: collapse; font-size: 15px; }
+      table.tbl th { text-align: left; font-size: 12.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: 8px 10px; border-bottom: 2px solid var(--line); }
+      table.tbl td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      table.tbl td.num, table.tbl th.num { text-align: right; font-variant-numeric: tabular-nums; }
+      table.tbl tr.total td { font-weight: 700; border-top: 2px solid var(--line); border-bottom: 0; }
+      .tbl-scroll { overflow-x: auto; }
+
+      .empty { text-align: center; color: var(--muted); padding: 28px 12px; font-size: 15px; }
+      .notice { background: var(--gold-soft); border: 1px solid var(--gold); color: var(--ink); border-radius: var(--radius); padding: 12px 16px; font-size: 14.5px; margin-bottom: 16px; }
+      .notice button { margin-left: 8px; }
+
+      .seg { display: inline-flex; background: var(--surface-2); border-radius: 10px; padding: 3px; gap: 3px; }
+      .seg button { border: 0; background: transparent; font: inherit; font-weight: 600; font-size: 14.5px; padding: 6px 14px; border-radius: 8px; cursor: pointer; color: var(--muted); }
+      .seg button.active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+
+      /* ---------- Modal ---------- */
+      .overlay { position: fixed; inset: 0; background: rgba(10,18,12,.55); display: none; align-items: flex-start; justify-content: center; padding: 22px 14px; overflow-y: auto; z-index: 50; }
+      .overlay.open { display: flex; }
+      .modal { background: var(--surface); color: var(--ink); border-radius: 14px; width: 100%; max-width: 520px; padding: 22px; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+      .modal.wide { max-width: 620px; }
+      .modal h2 { margin: 0 0 14px; font-size: 20px; }
+      .modal .foot { display: flex; gap: 8px; justify-content: flex-end; margin-top: 6px; flex-wrap: wrap; }
+      .form2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+      .form2 .full { grid-column: 1 / -1; }
+
+      /* ---------- Receipt ---------- */
+      .receipt { border: 1.5px dashed var(--muted); border-radius: 10px; padding: 20px; font-size: 15px; background: var(--surface); }
+      .receipt .r-head { text-align: center; border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 12px; }
+      .receipt .r-head .shop { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 20px; }
+      .receipt table { width: 100%; border-collapse: collapse; }
+      .receipt td { padding: 4px 0; }
+      .receipt td.r { text-align: right; font-variant-numeric: tabular-nums; }
+      .receipt tr.tot td { border-top: 1.5px solid var(--ink); font-weight: 700; padding-top: 8px; }
+
+      .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(20px); background: var(--ink); color: var(--bg); padding: 11px 18px; border-radius: 10px; font-size: 15px; font-weight: 600; opacity: 0; pointer-events: none; transition: all .25s; z-index: 80; max-width: 92vw; text-align: center; }
+      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+      .monthpick { display: flex; align-items: center; gap: 8px; }
+      .monthpick input { width: auto; }
+
+      .ad-card .price { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 20px; color: var(--accent); }
+      .kv { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+      .kv:last-child { border-bottom: 0; }
+      .kv .k { color: var(--muted); }
+      .kv .v { font-weight: 600; text-align: right; }
+
+      /* ---------- Mobile ---------- */
+      .topbar { display: none; }
+      @media (max-width: 860px) {
+        .layout { flex-direction: column; }
+        .sidebar { display: none; }
+        .topbar {
+          display: block; position: sticky; top: 0; z-index: 40;
+          background: var(--accent); color: #fff; padding: 12px 14px 10px;
+        }
+        .topbar .bn { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 21px; }
+        .topbar .row { display: flex; gap: 8px; margin-top: 9px; }
+        .topbar select { flex: 1; background: rgba(255,255,255,.15); color: #fff; border: 1px solid rgba(255,255,255,.3); border-radius: 8px; font: inherit; font-size: 14px; }
+        .topbar select option { color: #1c2a21; }
+        .mobilenav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+        .mobilenav button {
+          background: rgba(255,255,255,.14); border: 0; color: #eaf5ec; font: inherit; font-size: 14px; font-weight: 600;
+          padding: 7px 12px; border-radius: 999px; cursor: pointer; min-height: 2.25rem;
+        }
+        .mobilenav button.active { background: #fff; color: var(--accent); }
+        .main { padding: 20px 15px 56px; }
+        .page-head h1 { font-size: 25px; }
+        .stats { grid-template-columns: 1fr 1fr; }
+        .grid2, .grid3 { grid-template-columns: 1fr; }
+        .form2 { grid-template-columns: 1fr; }
+        .head-actions { margin-left: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .toast { transition: none; }
+      }
+      /* ---------- Account / cloud ---------- */
+      .acct { padding: 12px 8px 14px; border-bottom: 1px solid rgba(255,255,255,.18); margin-bottom: 12px; font-size: 14px; }
+      .acct .acct-email { font-weight: 700; color: #fff; word-break: break-all; font-size: 14.5px; }
+      .acct .acct-sub { color: #bcd8c0; font-size: 12.5px; margin-top: 2px; }
+      .acct .acct-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 9px; }
+      .acct .acct-btns button {
+        background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); color: #fff;
+        font: inherit; font-size: 13.5px; font-weight: 600; padding: 6px 11px; border-radius: 8px; cursor: pointer; min-height: 2.25rem;
+      }
+      .acct .acct-btns button.primary { background: #fff; color: var(--accent); border-color: #fff; }
+      .acct .acct-btns button:hover { filter: brightness(1.1); }
+      .save-ind { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; margin-top: 9px; padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,.14); color: #dcefe0; }
+      .save-ind .dot { width: 8px; height: 8px; border-radius: 99px; background: #9db1a2; flex: 0 0 8px; }
+      .save-ind.saving .dot { background: #d9a83e; }
+      .save-ind.saved .dot { background: #7ee2a0; }
+      .save-ind.error .dot { background: #e0786d; }
+      .topbar .acct { border-bottom: 0; margin-bottom: 0; padding: 10px 0 2px; }
+      .auth-tabs { display: flex; gap: 6px; margin-bottom: 16px; }
+      .auth-tabs button { flex: 1; border: 1px solid var(--line); background: var(--surface-2); color: var(--muted); font: inherit; font-weight: 700; font-size: 14.5px; padding: 8px 6px; border-radius: 9px; cursor: pointer; }
+      .auth-tabs button.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+      .auth-msg { border-radius: 9px; padding: 11px 13px; font-size: 14.5px; margin-bottom: 14px; display: none; }
+      .auth-msg.show { display: block; }
+      .auth-msg.err { background: var(--red-soft); color: var(--red); border: 1px solid var(--red); }
+      .auth-msg.ok { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
+      .auth-msg.warn { background: var(--gold-soft); color: var(--ink); border: 1px solid var(--gold); }
+      .auth-link { background: none; border: 0; color: var(--accent); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; padding: 4px 0; text-decoration: underline; min-height: 2.25rem; }
+      input[type="email"], input[type="password"] {
+        font: inherit; font-size: 15px; color: var(--ink);
+        background: var(--surface); border: 1px solid var(--line); border-radius: 9px;
+        padding: 7px 10px; width: 100%;
+      }
+      @media print {
+        .sidebar, .topbar, .no-print { display: none !important; }
+        .main { padding: 0; }
+        body { background: #fff; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="bn">ভাড়া সাথী</div>
+          <div class="tag" data-i18n="tagline">Rent manager for landlords</div>
+        </div>
+        <div class="acct" id="acctSide"></div>
+        <nav class="nav" id="sideNav"></nav>
+        <div class="side-foot">
+          <div data-i18n="sideFoot">Your data stays in this page. Use Settings → Backup to keep a copy.</div>
+          <div class="side-controls">
+            <select id="langSel" aria-label="Language">
+              <option value="en">English</option>
+              <option value="bn">বাংলা</option>
+            </select>
+            <select id="curSel" aria-label="Currency"></select>
+          </div>
+        </div>
+      </aside>
+
+      <header class="topbar">
+        <div class="bn">ভাড়া সাথী · Bhara Sathi</div>
+        <div class="row">
+          <select id="langSelM" aria-label="Language">
+            <option value="en">English</option>
+            <option value="bn">বাংলা</option>
+          </select>
+          <select id="curSelM" aria-label="Currency"></select>
+        </div>
+        <div class="acct" id="acctMobile"></div>
+        <nav class="mobilenav" id="mobileNav"></nav>
+      </header>
+
+      <main class="main">
+        <div class="wrap" id="view"></div>
+      </main>
+    </div>
+
+    <div class="overlay" id="overlay"><div class="modal" id="modalBox"></div></div>
+    <div class="toast" id="toast"></div>
+    <input type="file" id="importFile" accept="application/json" hidden />
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script>
+    "use strict";
+    /* ================= i18n ================= */
+    var I18N = {
+      en: {
+        tagline: "Rent manager for landlords",
+        sideFoot: "Your data stays in this page. Use Settings → Backup to keep a copy.",
+        dashboard: "Dashboard", properties: "Properties", tenants: "Tenants",
+        payments: "Rent & Payments", bills: "Bills & Expenses", reports: "Reports",
+        bazaar: "বাসা খুঁজুন · Find a Home", tenantView: "Tenant View", settings: "Settings",
+        thisMonth: "Billing month",
+        collected: "Collected", due: "Still due", expenses: "Expenses", net: "Net income",
+        ofExpected: "of expected rent", tenantsWord: "tenants", billsWord: "bills & expenses",
+        collection: "Collection progress", overdueTitle: "Needs attention",
+        overdueSub: "Tenants with unpaid or partial rent this month",
+        noOverdue: "Everyone is up to date this month. 🎉",
+        recentPay: "Recent payments", noPayments: "No payments recorded yet.",
+        quickAdd: "Quick actions", addProperty: "Add property", addTenant: "Add tenant",
+        recordPay: "Record payment", addBill: "Add bill / expense",
+        propSub: "Buildings and houses you rent out",
+        units: "units", occupied: "occupied", vacant: "vacant", monthlyRentRoll: "Monthly rent roll",
+        edit: "Edit", del: "Delete", addUnit: "Add tenant here",
+        noProps: "No properties yet. Add your first building or house.",
+        tenantSub: "Everyone renting from you, and what they owe",
+        rent: "Rent", paid: "Paid", balance: "Balance", deposit: "Deposit",
+        phone: "Phone", moveIn: "Move-in", dueDay: "Due day",
+        receipt: "Receipt", pay: "Pay", history: "History",
+        noTenants: "No tenants yet. Add a tenant to a property first.",
+        paySub: "Record rent, confirm online payments, print receipts",
+        pendingOnline: "Online payments waiting for confirmation",
+        pendingSub: "Tenant paid by bKash / Nagad / bank and sent a transaction ID. Confirm only after you see the money.",
+        confirm: "Confirm", reject: "Reject", trx: "TrxID",
+        allTenants: "All tenants — this month",
+        billsSub: "Utility bills and repair / maintenance expenses",
+        billsTitle: "Bills", expTitle: "Expenses", amount: "Amount", date: "Date",
+        category: "Category", note: "Note", noBills: "Nothing recorded yet.",
+        repSub: "Monthly and yearly picture of your rental income",
+        summary: "Month summary", perProp: "Per property", yearTitle: "Year overview",
+        taxTitle: "Tax summary (this year)", income: "Total income", deductible: "Deductible expenses",
+        monthCol: "Month", collectedCol: "Collected", expCol: "Expenses", netCol: "Net",
+        exportCsv: "Export CSV", property: "Property", expected: "Expected",
+        bazaarSub: "Rent ads and “home wanted” posts, stored on this device only",
+        rentAds: "Homes for rent", wantedAds: "Home wanted", postAd: "Post an ad",
+        area: "Area", budget: "Budget / Rent", rooms: "Rooms", call: "Call",
+        noAds: "No ads here yet. Post the first one.",
+        tenantViewSub: "What a tenant sees: their own rent, receipts and requests",
+        pickTenant: "Choose tenant", yourRent: "Your rent this month",
+        payOnline: "Pay rent online", payOnlineSub: "Send money to the landlord's number, then submit the transaction ID.",
+        method: "Method", sendTo: "Send to", submitTrx: "Submit transaction ID",
+        maintTitle: "Maintenance requests", maintSub: "Ask the landlord to fix something",
+        maintNew: "New request", subject: "Subject", details: "Details", status: "Status",
+        yourReceipts: "Your receipts", noReceipts: "No receipts yet.",
+        settingsSub: "Language, currency, late fee and payment numbers",
+        lateFeeTitle: "Late fee", lateFeeAmt: "Late fee amount", graceDays: "Grace days after due day",
+        dueDayLabel: "Rent due day of month", payNumsTitle: "Online payment numbers (shown to tenants)",
+        backupTitle: "Backup & restore", backupSub: "Everything is kept only in this page. Download a backup file to keep your records, and import it anytime to bring them back.",
+        downloadBackup: "Download backup", importBackup: "Import backup",
+        clearSample: "Clear sample data", clearSampleSub: "Remove the demo property, tenants and records and start empty.",
+        save: "Save", cancel: "Cancel", close: "Close", add: "Add",
+        name: "Name", address: "Address", unit: "Unit / Flat", type: "Type",
+        sampleBanner: "You are looking at sample data so you can try everything. Clear it in Settings when you are ready to add your own.",
+        lateFee: "Late fee", totalDue: "Total due",
+        statusPaid: "Paid", statusPartial: "Partial", statusUnpaid: "Unpaid",
+        statusPending: "Pending", statusConfirmed: "Confirmed", statusRejected: "Rejected",
+        stNew: "New", stProgress: "In progress", stDone: "Done",
+        saved: "Saved", deleted: "Deleted", confirmedMsg: "Payment confirmed", rejectedMsg: "Payment rejected",
+        trxSent: "Transaction ID sent — waiting for landlord confirmation",
+        maintSent: "Request sent", imported: "Backup imported", cleared: "Sample data cleared",
+        rentReceipt: "Rent Receipt", receivedFrom: "Received from", forMonth: "For month",
+        download: "Download", copy: "Copy", copied: "Copied",
+        landlord: "Landlord", confirmDelete: "Delete this? This cannot be undone.",
+        billCats: ["Electricity", "Water", "Gas", "Internet", "Service charge", "Other bill"],
+        expCats: ["Repair", "Cleaning", "Painting", "Plumbing", "Electrical work", "Other expense"],
+        total: "Total", searchPh: "Search name, unit, phone…",
+        account: "Account", login: "Log in", register: "Register", logout: "Log out",
+        email: "Email", password: "Password", forgotPw: "Forgot password?",
+        loginSub: "Log in to load your own saved data from the cloud.",
+        registerSub: "Create an account. We will email you a confirmation link — you can log in after you confirm.",
+        forgotSub: "Enter your email and we will send you a password reset link.",
+        sendReset: "Send reset email", resetSent: "Password reset email sent. Check your inbox.",
+        verifyTitle: "Confirm your email",
+        verifyMsg: "We sent a confirmation email. Please open it and click the link, then come back and log in. Login stays blocked until your email is confirmed.",
+        resendVerify: "Resend confirmation email", verifySent: "Confirmation email sent. Check your inbox (and spam folder).",
+        checkVerified: "I have confirmed — check again", notVerifiedYet: "Your email is not confirmed yet. Please click the link in the email first.",
+        verifiedOk: "Email confirmed! You are logged in and your data now saves to the cloud.",
+        cloudSaved: "Saved to cloud", cloudSaving: "Saving…", cloudError: "Cloud save failed — check connection",
+        guestMode: "You are browsing the demo. Log in to save your own data in the cloud.",
+        loggedInAs: "Logged in", dataInCloud: "Your data auto-saves to the cloud.",
+        accountTitle: "Your account & cloud data",
+        authErrGeneric: "Something went wrong. Please try again.",
+        fillBoth: "Please enter your email and password.",
+        pwShort: "Password must be at least 6 characters."
+      },
+      bn: {
+        tagline: "বাড়িওয়ালাদের জন্য ভাড়া ব্যবস্থাপক",
+        sideFoot: "আপনার তথ্য এই পেজেই থাকে। কপি রাখতে Settings → Backup ব্যবহার করুন।",
+        dashboard: "ড্যাশবোর্ড", properties: "প্রপার্টি", tenants: "ভাড়াটিয়া",
+        payments: "ভাড়া ও পেমেন্ট", bills: "বিল ও খরচ", reports: "রিপোর্ট",
+        bazaar: "বাসা খুঁজুন", tenantView: "ভাড়াটিয়ার ভিউ", settings: "সেটিংস",
+        thisMonth: "বিলিং মাস",
+        collected: "আদায় হয়েছে", due: "বাকি আছে", expenses: "খরচ", net: "নিট আয়",
+        ofExpected: "প্রত্যাশিত ভাড়ার মধ্যে", tenantsWord: "ভাড়াটিয়া", billsWord: "বিল ও খরচ",
+        collection: "আদায়ের অগ্রগতি", overdueTitle: "মনোযোগ দরকার",
+        overdueSub: "এই মাসে যাদের ভাড়া বাকি বা আংশিক",
+        noOverdue: "এই মাসে সবার ভাড়া পরিশোধিত। 🎉",
+        recentPay: "সাম্প্রতিক পেমেন্ট", noPayments: "এখনো কোনো পেমেন্ট রেকর্ড হয়নি।",
+        quickAdd: "দ্রুত কাজ", addProperty: "প্রপার্টি যোগ করুন", addTenant: "ভাড়াটিয়া যোগ করুন",
+        recordPay: "পেমেন্ট রেকর্ড করুন", addBill: "বিল / খরচ যোগ করুন",
+        propSub: "আপনি যেসব ভবন ও বাসা ভাড়া দেন",
+        units: "ইউনিট", occupied: "ভাড়া হয়েছে", vacant: "খালি", monthlyRentRoll: "মাসিক মোট ভাড়া",
+        edit: "এডিট", del: "মুছুন", addUnit: "এখানে ভাড়াটিয়া যোগ করুন",
+        noProps: "এখনো কোনো প্রপার্টি নেই। প্রথম ভবন বা বাসাটি যোগ করুন।",
+        tenantSub: "আপনার সব ভাড়াটিয়া এবং কার কত বাকি",
+        rent: "ভাড়া", paid: "পরিশোধিত", balance: "বাকি", deposit: "জামানত",
+        phone: "ফোন", moveIn: "ওঠার তারিখ", dueDay: "ভাড়ার তারিখ",
+        receipt: "রসিদ", pay: "পেমেন্ট", history: "হিস্ট্রি",
+        noTenants: "এখনো কোনো ভাড়াটিয়া নেই। আগে প্রপার্টিতে ভাড়াটিয়া যোগ করুন।",
+        paySub: "ভাড়া রেকর্ড করুন, অনলাইন পেমেন্ট নিশ্চিত করুন, রসিদ ডাউনলোড করুন",
+        pendingOnline: "নিশ্চিতকরণের অপেক্ষায় অনলাইন পেমেন্ট",
+        pendingSub: "ভাড়াটিয়া বিকাশ / নগদ / ব্যাংকে টাকা পাঠিয়ে ট্রান্সাকশন আইডি দিয়েছেন। টাকা হাতে পেলেই কেবল Confirm করুন।",
+        confirm: "Confirm করুন", reject: "বাতিল", trx: "TrxID",
+        allTenants: "সব ভাড়াটিয়া — এই মাস",
+        billsSub: "ইউটিলিটি বিল এবং মেরামত / রক্ষণাবেক্ষণ খরচ",
+        billsTitle: "বিলসমূহ", expTitle: "খরচসমূহ", amount: "পরিমাণ", date: "তারিখ",
+        category: "ধরন", note: "নোট", noBills: "এখনো কিছু রেকর্ড হয়নি।",
+        repSub: "আপনার ভাড়া আয়ের মাসিক ও বার্ষিক চিত্র",
+        summary: "মাসের সারসংক্ষেপ", perProp: "প্রপার্টি অনুযায়ী", yearTitle: "বছরের চিত্র",
+        taxTitle: "কর সারসংক্ষেপ (এই বছর)", income: "মোট আয়", deductible: "বাদযোগ্য খরচ",
+        monthCol: "মাস", collectedCol: "আদায়", expCol: "খরচ", netCol: "নিট",
+        exportCsv: "CSV ডাউনলোড", property: "প্রপার্টি", expected: "প্রত্যাশিত",
+        bazaarSub: "ভাড়ার বিজ্ঞাপন ও “বাসা দরকার” পোস্ট — শুধু এই ডিভাইসে থাকে",
+        rentAds: "ভাড়া দেওয়া হবে", wantedAds: "বাসা দরকার", postAd: "বিজ্ঞাপন দিন",
+        area: "এলাকা", budget: "বাজেট / ভাড়া", rooms: "রুম", call: "কল করুন",
+        noAds: "এখানে এখনো কোনো বিজ্ঞাপন নেই। প্রথমটি দিন।",
+        tenantViewSub: "ভাড়াটিয়া যা দেখেন: নিজের ভাড়া, রসিদ ও অনুরোধ",
+        pickTenant: "ভাড়াটিয়া বেছে নিন", yourRent: "এই মাসে আপনার ভাড়া",
+        payOnline: "অনলাইনে ভাড়া দিন", payOnlineSub: "বাড়িওয়ালার নম্বরে টাকা পাঠিয়ে ট্রান্সাকশন আইডি জমা দিন।",
+        method: "মাধ্যম", sendTo: "পাঠান এই নম্বরে", submitTrx: "ট্রান্সাকশন আইডি জমা দিন",
+        maintTitle: "মেরামতের অনুরোধ", maintSub: "কিছু ঠিক করতে বাড়িওয়ালাকে জানান",
+        maintNew: "নতুন অনুরোধ", subject: "বিষয়", details: "বিস্তারিত", status: "অবস্থা",
+        yourReceipts: "আপনার রসিদসমূহ", noReceipts: "এখনো কোনো রসিদ নেই।",
+        settingsSub: "ভাষা, মুদ্রা, লেট ফি ও পেমেন্ট নম্বর",
+        lateFeeTitle: "লেট ফি", lateFeeAmt: "লেট ফির পরিমাণ", graceDays: "নির্ধারিত তারিখের পর ছাড়ের দিন",
+        dueDayLabel: "মাসের ভাড়া দেওয়ার তারিখ", payNumsTitle: "অনলাইন পেমেন্ট নম্বর (ভাড়াটিয়া দেখবেন)",
+        backupTitle: "ব্যাকআপ ও রিস্টোর", backupSub: "সব তথ্য শুধু এই পেজেই থাকে। রেকর্ড রাখতে ব্যাকআপ ফাইল ডাউনলোড করুন, যেকোনো সময় ইমপোর্ট করে ফিরিয়ে আনুন।",
+        downloadBackup: "ব্যাকআপ ডাউনলোড", importBackup: "ব্যাকআপ ইমপোর্ট",
+        clearSample: "নমুনা তথ্য মুছুন", clearSampleSub: "ডেমো প্রপার্টি, ভাড়াটিয়া ও রেকর্ড মুছে খালি থেকে শুরু করুন।",
+        save: "সেভ করুন", cancel: "বাতিল", close: "বন্ধ করুন", add: "যোগ করুন",
+        name: "নাম", address: "ঠিকানা", unit: "ইউনিট / ফ্ল্যাট", type: "ধরন",
+        sampleBanner: "সবকিছু চেখে দেখার জন্য নমুনা তথ্য দেখানো হচ্ছে। নিজের তথ্য যোগ করতে প্রস্তুত হলে Settings থেকে মুছে ফেলুন।",
+        lateFee: "লেট ফি", totalDue: "মোট বাকি",
+        statusPaid: "পরিশোধিত", statusPartial: "আংশিক", statusUnpaid: "বাকি",
+        statusPending: "অপেক্ষমাণ", statusConfirmed: "নিশ্চিত", statusRejected: "বাতিল",
+        stNew: "নতুন", stProgress: "চলমান", stDone: "সম্পন্ন",
+        saved: "সেভ হয়েছে", deleted: "মোছা হয়েছে", confirmedMsg: "পেমেন্ট নিশ্চিত হয়েছে", rejectedMsg: "পেমেন্ট বাতিল হয়েছে",
+        trxSent: "ট্রান্সাকশন আইডি পাঠানো হয়েছে — বাড়িওয়ালার নিশ্চিতকরণের অপেক্ষায়",
+        maintSent: "অনুরোধ পাঠানো হয়েছে", imported: "ব্যাকআপ ইমপোর্ট হয়েছে", cleared: "নমুনা তথ্য মোছা হয়েছে",
+        rentReceipt: "ভাড়ার রসিদ", receivedFrom: "গ্রহণ করা হয়েছে", forMonth: "মাস",
+        download: "ডাউনলোড", copy: "কপি", copied: "কপি হয়েছে",
+        landlord: "বাড়িওয়ালা", confirmDelete: "এটি মুছে ফেলবেন? ফেরানো যাবে না।",
+        billCats: ["বিদ্যুৎ", "পানি", "গ্যাস", "ইন্টারনেট", "সার্ভিস চার্জ", "অন্যান্য বিল"],
+        expCats: ["মেরামত", "পরিষ্কার", "রং করা", "প্লাম্বিং", "বৈদ্যুতিক কাজ", "অন্যান্য খরচ"],
+        total: "মোট", searchPh: "নাম, ইউনিট, ফোন খুঁজুন…",
+        account: "অ্যাকাউন্ট", login: "লগইন", register: "রেজিস্টার", logout: "লগ আউট",
+        email: "ইমেইল", password: "পাসওয়ার্ড", forgotPw: "পাসওয়ার্ড ভুলে গেছেন?",
+        loginSub: "লগইন করলে ক্লাউডে সেভ করা আপনার নিজের তথ্য লোড হবে।",
+        registerSub: "অ্যাকাউন্ট খুলুন। আমরা একটি কনফার্মেশন লিংক ইমেইল করব — কনফার্ম করার পর লগইন করতে পারবেন।",
+        forgotSub: "আপনার ইমেইল দিন, পাসওয়ার্ড রিসেট লিংক পাঠিয়ে দেবো।",
+        sendReset: "রিসেট ইমেইল পাঠান", resetSent: "পাসওয়ার্ড রিসেট ইমেইল পাঠানো হয়েছে। ইনবক্স দেখুন।",
+        verifyTitle: "আপনার ইমেইল কনফার্ম করুন",
+        verifyMsg: "আমরা একটি কনফার্মেশন ইমেইল পাঠিয়েছি। সেটি খুলে লিংকে ক্লিক করুন, তারপর ফিরে এসে লগইন করুন। ইমেইল কনফার্ম না হলে লগইন হবে না।",
+        resendVerify: "কনফার্মেশন ইমেইল আবার পাঠান", verifySent: "কনফার্মেশন ইমেইল পাঠানো হয়েছে। ইনবক্স (ও স্প্যাম ফোল্ডার) দেখুন।",
+        checkVerified: "কনফার্ম করেছি — আবার চেক করুন", notVerifiedYet: "আপনার ইমেইল এখনো কনফার্ম হয়নি। আগে ইমেইলের লিংকে ক্লিক করুন।",
+        verifiedOk: "ইমেইল কনফার্ম হয়েছে! আপনি লগইন অবস্থায় আছেন, আপনার তথ্য এখন ক্লাউডে সেভ হবে।",
+        cloudSaved: "ক্লাউডে সেভ হয়েছে", cloudSaving: "সেভ হচ্ছে…", cloudError: "ক্লাউড সেভ হয়নি — সংযোগ চেক করুন",
+        guestMode: "আপনি ডেমো দেখছেন। নিজের তথ্য ক্লাউডে সেভ করতে লগইন করুন।",
+        loggedInAs: "লগইন করা আছে", dataInCloud: "আপনার তথ্য অটো-সেভ হয়ে ক্লাউডে থাকে।",
+        accountTitle: "আপনার অ্যাকাউন্ট ও ক্লাউড তথ্য",
+        authErrGeneric: "কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।",
+        fillBoth: "ইমেইল ও পাসওয়ার্ড দুটোই দিন।",
+        pwShort: "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।"
+      }
+    };
+    var CURRENCIES = [
+      { code: "BDT", sym: "৳", label: "BDT · ৳ Taka" },
+      { code: "USD", sym: "$", label: "USD · $ Dollar" },
+      { code: "INR", sym: "₹", label: "INR · ₹ Rupee" },
+      { code: "EUR", sym: "€", label: "EUR · € Euro" },
+      { code: "GBP", sym: "£", label: "GBP · £ Pound" },
+      { code: "AED", sym: "د.إ ", label: "AED · Dirham" },
+      { code: "SAR", sym: "﷼ ", label: "SAR · Riyal" },
+      { code: "MYR", sym: "RM ", label: "MYR · Ringgit" }
+    ];
+
+    /* ================= State ================= */
+    var uidC = 100;
+    function uid(p) { return p + "-" + (++uidC) + "-" + Date.now().toString(36); }
+    function nowMonth() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"); }
+    function todayISO() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+
+    var state = {
+      lang: "en", currency: "BDT", month: nowMonth(), view: "dashboard",
+      bazaarTab: "rent", tenantPick: null, sample: true,
+      settings: { lateFee: 500, graceDays: 5, dueDay: 10, bkash: "", nagad: "", rocket: "", upi: "", bank: "" },
+      properties: [], tenants: [], payments: [], onlinePayments: [],
+      bills: [], expenses: [], ads: [], maintenance: []
+    };
+
+    function seed() {
+      var m = nowMonth();
+      var p1 = uid("prop"), p2 = uid("prop");
+      state.properties = [
+        { id: p1, name: "Green View Bhaban", address: "House 12, Road 5, Dhanmondi, Dhaka", type: "Building" },
+        { id: p2, name: "Padma House", address: "Lane 3, Uttara Sector 11, Dhaka", type: "House" }
+      ];
+      var t1 = uid("ten"), t2 = uid("ten"), t3 = uid("ten");
+      state.tenants = [
+        { id: t1, propertyId: p1, unit: "Flat 2A", name: "Abdur Rahim", phone: "+8801711000001", rent: 15000, deposit: 30000, depositPaid: 30000, moveIn: "2025-03-01" },
+        { id: t2, propertyId: p1, unit: "Flat 3B", name: "Fatema Khatun", phone: "+8801811000002", rent: 18000, deposit: 36000, depositPaid: 20000, moveIn: "2025-07-15" },
+        { id: t3, propertyId: p2, unit: "Full house", name: "Tanvir Ahmed", phone: "+8801911000003", rent: 25000, deposit: 50000, depositPaid: 50000, moveIn: "2024-11-01" }
+      ];
+      state.payments = [
+        { id: uid("pay"), tenantId: t1, month: m, amount: 15000, date: todayISO(), method: "Cash", note: "" },
+        { id: uid("pay"), tenantId: t2, month: m, amount: 8000, date: todayISO(), method: "bKash", note: "" }
+      ];
+      state.bills = [
+        { id: uid("bill"), propertyId: p1, category: 0, amount: 4200, date: todayISO(), note: "DESCO prepaid meter" }
+      ];
+      state.expenses = [
+        { id: uid("exp"), propertyId: p1, category: 0, amount: 2500, date: todayISO(), note: "Staircase light repair" }
+      ];
+      state.ads = [
+        { id: uid("ad"), kind: "rent", title: "2-bed flat near lake", area: "Dhanmondi, Dhaka", rooms: "2 bed · 2 bath", amount: 16000, phone: "+8801711000001", note: "Family preferred, available next month." },
+        { id: uid("ad"), kind: "wanted", title: "Family looking for 3-bed", area: "Uttara, Dhaka", rooms: "3 bed", amount: 22000, phone: "+8801911000003", note: "Couple with one child, long-term." }
+      ];
+      state.maintenance = [
+        { id: uid("mnt"), tenantId: t1, subject: "Plumbing", details: "Kitchen tap is leaking.", status: "new", date: todayISO() }
+      ];
+      state.tenantPick = t1;
+    }
+    seed();
+
+    /* ================= Firebase: Auth + Cloud auto-save ================= */
+    var firebaseConfig = { apiKey: "AIzaSyCPjtgTKoiC4JP8tSLBqSQpBaBMtL5FgRw", authDomain: "bhara-sathi.firebaseapp.com", projectId: "bhara-sathi", storageBucket: "bhara-sathi.firebasestorage.app", messagingSenderId: "366844856719", appId: "1:366844856719:web:65f4433f85f2fdf34363fa" };
+    var fbAuth = null, fbDb = null, fbUser = null;
+    var cloudReady = false;       /* true once this user's cloud doc has been loaded */
+    var cloudStatus = "guest";    /* guest | unverified | loading | saving | saved | error */
+    var lastCloudJson = null;
+    var saveTimer = null;
+    var suppressSave = false;
+
+    function serializeState() {
+      return {
+        app: "bhara-sathi-web", version: 1,
+        lang: state.lang, currency: state.currency, settings: state.settings,
+        properties: state.properties, tenants: state.tenants, payments: state.payments,
+        onlinePayments: state.onlinePayments, bills: state.bills, expenses: state.expenses,
+        ads: state.ads, maintenance: state.maintenance,
+        sample: state.sample, tenantPick: state.tenantPick
+      };
+    }
+    function applyData(d) {
+      state.settings = d.settings || state.settings;
+      state.currency = d.currency || state.currency;
+      if (d.lang) state.lang = d.lang;
+      state.properties = d.properties || []; state.tenants = d.tenants || [];
+      state.payments = d.payments || []; state.onlinePayments = d.onlinePayments || [];
+      state.bills = d.bills || []; state.expenses = d.expenses || [];
+      state.ads = d.ads || []; state.maintenance = d.maintenance || [];
+      state.sample = !!d.sample;
+      state.tenantPick = d.tenantPick || (state.tenants.length ? state.tenants[0].id : null);
+      var ls = document.getElementById("langSel"), lm = document.getElementById("langSelM");
+      if (ls) ls.value = state.lang; if (lm) lm.value = state.lang;
+      fillCurrency();
+    }
+    function resetToEmpty() {
+      state.properties = []; state.tenants = []; state.payments = []; state.onlinePayments = [];
+      state.bills = []; state.expenses = []; state.ads = []; state.maintenance = [];
+      state.sample = false; state.tenantPick = null;
+    }
+    function resetToDemo() {
+      resetToEmpty(); state.sample = true; seed();
+    }
+    function cloudDocRef() {
+      return fbDb.collection("users").doc(fbUser.uid).collection("web_app").doc("state");
+    }
+    function setCloudStatus(s) { cloudStatus = s; renderAccount(); }
+    function scheduleCloudSave() {
+      if (!fbUser || !fbUser.emailVerified || !cloudReady || suppressSave || !fbDb) return;
+      var j = JSON.stringify(serializeState());
+      if (j === lastCloudJson) return;
+      setCloudStatus("saving");
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(function () {
+        var data = serializeState();
+        var jj = JSON.stringify(data);
+        data.savedAt = new Date().toISOString();
+        cloudDocRef().set(data).then(function () {
+          lastCloudJson = jj; setCloudStatus("saved");
+        }).catch(function () { setCloudStatus("error"); });
+      }, 900);
+    }
+    function loadCloudForUser() {
+      if (!fbDb || !fbUser) return;
+      setCloudStatus("loading");
+      cloudDocRef().get().then(function (snap) {
+        suppressSave = true;
+        if (snap.exists) { applyData(snap.data()); }
+        else { resetToEmpty(); }
+        suppressSave = false;
+        cloudReady = true;
+        lastCloudJson = JSON.stringify(serializeState());
+        setCloudStatus("saved");
+        render();
+        if (!snap.exists) { lastCloudJson = null; scheduleCloudSave(); }
+      }).catch(function () {
+        cloudReady = false; setCloudStatus("error"); render();
+      });
+    }
+    function initFirebase() {
+      if (typeof firebase === "undefined") return;
+      try {
+        firebase.initializeApp(firebaseConfig);
+        fbAuth = firebase.auth();
+        fbDb = firebase.firestore();
+        fbAuth.onAuthStateChanged(function (user) {
+          var wasVerified = !!(fbUser && fbUser.emailVerified);
+          if (user && user.emailVerified) {
+            var sameUser = fbUser && fbUser.uid === user.uid && cloudReady;
+            fbUser = user;
+            if (!sameUser) loadCloudForUser(); else { setCloudStatus(cloudStatus === "guest" ? "saved" : cloudStatus); renderAccount(); }
+          } else if (user && !user.emailVerified) {
+            fbUser = user; cloudReady = false; lastCloudJson = null;
+            setCloudStatus("unverified"); renderAccount();
+          } else {
+            fbUser = null; cloudReady = false; lastCloudJson = null;
+            if (wasVerified) resetToDemo();
+            setCloudStatus("guest"); renderAccount();
+            if (wasVerified) render();
+          }
+        });
+      } catch (e) { fbAuth = null; fbDb = null; }
+    }
+
+    /* ---------- Account bar (sidebar + mobile topbar) ---------- */
+    function saveIndicatorHtml() {
+      if (!fbUser || !fbUser.emailVerified) return "";
+      var txt = cloudStatus === "saving" || cloudStatus === "loading" ? t("cloudSaving")
+        : cloudStatus === "error" ? t("cloudError") : t("cloudSaved");
+      var cls = cloudStatus === "saving" || cloudStatus === "loading" ? "saving" : cloudStatus === "error" ? "error" : "saved";
+      return '<span class="save-ind ' + cls + '"><span class="dot"></span>' + esc(txt) + "</span>";
+    }
+    function accountHtml() {
+      if (fbUser && fbUser.emailVerified) {
+        return '<div class="acct-email">' + esc(fbUser.email) + '</div><div class="acct-sub">' + esc(t("loggedInAs")) + " · " + esc(t("dataInCloud")) + "</div>"
+          + saveIndicatorHtml()
+          + '<div class="acct-btns"><button data-auth="logout">' + esc(t("logout")) + "</button></div>";
+      }
+      if (fbUser && !fbUser.emailVerified) {
+        return '<div class="acct-email">' + esc(fbUser.email) + '</div><div class="acct-sub">' + esc(t("verifyTitle")) + " — " + esc(t("notVerifiedYet")) + "</div>"
+          + '<div class="acct-btns"><button class="primary" data-auth="verify">' + esc(t("verifyTitle")) + '</button><button data-auth="logout">' + esc(t("logout")) + "</button></div>";
+      }
+      return '<div class="acct-sub" style="margin-top:0">' + esc(t("guestMode")) + "</div>"
+        + '<div class="acct-btns"><button class="primary" data-auth="login">' + esc(t("login")) + '</button><button data-auth="register">' + esc(t("register")) + "</button></div>";
+    }
+    function renderAccount() {
+      ["acctSide", "acctMobile"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.innerHTML = accountHtml();
+        el.querySelectorAll("[data-auth]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var a = b.getAttribute("data-auth");
+            if (a === "logout") doLogout();
+            else authModal(a);
+          });
+        });
+      });
+    }
+    function doLogout() {
+      if (!fbAuth) return;
+      fbAuth.signOut().then(function () { toast(t("logout")); });
+    }
+
+    /* ---------- Auth modal ---------- */
+    function authMsg(html, kind) {
+      var m = document.getElementById("authMsg");
+      if (!m) return;
+      m.className = "auth-msg show " + (kind || "err");
+      m.innerHTML = html;
+    }
+    function authErrorText(err) {
+      var code = err && err.code ? err.code : "";
+      if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found")
+        return state.lang === "bn" ? "ইমেইল বা পাসওয়ার্ড ভুল হয়েছে।" : "Email or password is wrong.";
+      if (code === "auth/email-already-in-use")
+        return state.lang === "bn" ? "এই ইমেইল দিয়ে আগেই অ্যাকাউন্ট খোলা আছে। লগইন করুন।" : "An account with this email already exists. Please log in.";
+      if (code === "auth/weak-password") return t("pwShort");
+      if (code === "auth/invalid-email")
+        return state.lang === "bn" ? "ইমেইল ঠিকানাটি সঠিক নয়।" : "That email address is not valid.";
+      if (code === "auth/too-many-requests")
+        return state.lang === "bn" ? "অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।" : "Too many attempts. Please wait a while and try again.";
+      if (code === "auth/network-request-failed")
+        return state.lang === "bn" ? "ইন্টারনেট সংযোগে সমস্যা। আবার চেষ্টা করুন।" : "Network problem. Please check your connection and try again.";
+      return t("authErrGeneric");
+    }
+    function verifyPanelHtml(email) {
+      return '<h2>' + esc(t("verifyTitle")) + '</h2>'
+        + '<div class="auth-msg show warn">' + esc(t("verifyMsg")) + (email ? "<br><strong>" + esc(email) + "</strong>" : "") + "</div>"
+        + '<div id="authMsg" class="auth-msg"></div>'
+        + '<div style="display:flex;flex-direction:column;gap:4px">'
+        + '<button type="button" class="btn" id="avCheck">' + esc(t("checkVerified")) + "</button>"
+        + '<button type="button" class="btn ghost" id="avResend">' + esc(t("resendVerify")) + "</button>"
+        + '<button type="button" class="btn ghost" data-close="1">' + esc(t("close")) + "</button></div>";
+    }
+    function wireVerifyPanel() {
+      wireClose();
+      var rs = document.getElementById("avResend");
+      if (rs) rs.addEventListener("click", function () {
+        var u = fbAuth && fbAuth.currentUser;
+        if (!u) { authMsg(esc(t("authErrGeneric"))); return; }
+        rs.disabled = true;
+        u.sendEmailVerification().then(function () { authMsg(esc(t("verifySent")), "ok"); })
+          .catch(function (e) { authMsg(esc(authErrorText(e))); })
+          .then(function () { rs.disabled = false; });
+      });
+      var ck = document.getElementById("avCheck");
+      if (ck) ck.addEventListener("click", function () {
+        var u = fbAuth && fbAuth.currentUser;
+        if (!u) { authMsg(esc(t("authErrGeneric"))); return; }
+        ck.disabled = true;
+        u.reload().then(function () {
+          if (fbAuth.currentUser && fbAuth.currentUser.emailVerified) {
+            fbUser = fbAuth.currentUser;
+            closeModal(); toast(t("verifiedOk"));
+            cloudReady = false; loadCloudForUser();
+          } else {
+            authMsg(esc(t("notVerifiedYet")), "warn"); ck.disabled = false;
+          }
+        }).catch(function (e) { authMsg(esc(authErrorText(e))); ck.disabled = false; });
+      });
+    }
+    function authModal(mode) {
+      if (!fbAuth) { toast(t("authErrGeneric")); return; }
+      if (mode === "verify") { openModal(verifyPanelHtml(fbUser ? fbUser.email : "")); wireVerifyPanel(); return; }
+      var tabs = '<div class="auth-tabs">'
+        + '<button type="button" data-atab="login" class="' + (mode === "login" ? "active" : "") + '">' + esc(t("login")) + "</button>"
+        + '<button type="button" data-atab="register" class="' + (mode === "register" ? "active" : "") + '">' + esc(t("register")) + "</button></div>";
+      var sub = mode === "login" ? t("loginSub") : mode === "register" ? t("registerSub") : t("forgotSub");
+      var h = "<h2>" + esc(mode === "login" ? t("login") : mode === "register" ? t("register") : t("forgotPw")) + "</h2>" + tabs
+        + '<p class="hint" style="margin-bottom:12px">' + esc(sub) + "</p>"
+        + '<div id="authMsg" class="auth-msg"></div>'
+        + '<form id="authForm">'
+        + '<label class="f">' + esc(t("email")) + '<input type="email" id="auEmail" required autocomplete="email" placeholder="you@example.com" /></label>'
+        + (mode !== "forgot" ? '<label class="f">' + esc(t("password")) + '<input type="password" id="auPw" required autocomplete="' + (mode === "register" ? "new-password" : "current-password") + '" /></label>' : "")
+        + '<div class="foot" style="justify-content:space-between;align-items:center">'
+        + (mode === "login" ? '<button type="button" class="auth-link" id="auForgot">' + esc(t("forgotPw")) + "</button>" : "<span></span>")
+        + '<span style="display:flex;gap:8px"><button type="button" class="btn ghost" data-close="1">' + esc(t("cancel")) + '</button>'
+        + '<button type="submit" class="btn" id="auSubmit">' + esc(mode === "login" ? t("login") : mode === "register" ? t("register") : t("sendReset")) + "</button></span></div></form>";
+      openModal(h);
+      wireClose();
+      modalBox.querySelectorAll("[data-atab]").forEach(function (b) { b.addEventListener("click", function () { authModal(b.getAttribute("data-atab")); }); });
+      var fg = document.getElementById("auForgot");
+      if (fg) fg.addEventListener("click", function () { authModal("forgot"); });
+      var em = document.getElementById("auEmail"); if (em) em.focus();
+      document.getElementById("authForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var email = val("auEmail"), pw = mode === "forgot" ? "" : val("auPw");
+        if (!email || (mode !== "forgot" && !pw)) { authMsg(esc(t("fillBoth"))); return; }
+        if (mode === "register" && pw.length < 6) { authMsg(esc(t("pwShort"))); return; }
+        var btn = document.getElementById("auSubmit"); btn.disabled = true;
+        if (mode === "forgot") {
+          fbAuth.sendPasswordResetEmail(email).then(function () {
+            authMsg(esc(t("resetSent")), "ok"); btn.disabled = false;
+          }).catch(function (err) { authMsg(esc(authErrorText(err))); btn.disabled = false; });
+          return;
+        }
+        if (mode === "register") {
+          fbAuth.createUserWithEmailAndPassword(email, pw).then(function (cred) {
+            return cred.user.sendEmailVerification().then(function () {
+              openModal(verifyPanelHtml(email)); wireVerifyPanel();
+              authMsg(esc(t("verifySent")), "ok");
+            });
+          }).catch(function (err) { authMsg(esc(authErrorText(err))); btn.disabled = false; });
+          return;
+        }
+        /* login */
+        fbAuth.signInWithEmailAndPassword(email, pw).then(function (cred) {
+          if (cred.user && !cred.user.emailVerified) {
+            openModal(verifyPanelHtml(email)); wireVerifyPanel();
+            return;
+          }
+          closeModal(); toast(t("verifiedOk"));
+        }).catch(function (err) { authMsg(esc(authErrorText(err))); btn.disabled = false; });
+      });
+    }
+    initFirebase();
+
+    /* ================= Utils ================= */
+    function t(k) { return (I18N[state.lang] && I18N[state.lang][k]) || I18N.en[k] || k; }
+    function cur() { for (var i = 0; i < CURRENCIES.length; i++) if (CURRENCIES[i].code === state.currency) return CURRENCIES[i]; return CURRENCIES[0]; }
+    function money(n) { return cur().sym + Number(n || 0).toLocaleString("en-IN"); }
+    function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+    function propById(id) { return state.properties.find(function (p) { return p.id === id; }); }
+    function tenantById(id) { return state.tenants.find(function (x) { return x.id === id; }); }
+    function monthLabel(mk) {
+      var parts = mk.split("-"); var d = new Date(Number(parts[0]), Number(parts[1]) - 1, 1);
+      return d.toLocaleDateString(state.lang === "bn" ? "bn-BD" : "en-GB", { month: "long", year: "numeric" });
+    }
+    function paidFor(tenantId, mk) {
+      return state.payments.filter(function (p) { return p.tenantId === tenantId && p.month === mk; })
+        .reduce(function (s, p) { return s + Number(p.amount); }, 0);
+    }
+    function lateFeeFor(tenant, mk) {
+      var balanceBase = Number(tenant.rent) - paidFor(tenant.id, mk);
+      if (balanceBase <= 0) return 0;
+      var today = new Date(); var curMk = nowMonth();
+      if (mk < curMk) return state.settings.lateFee;
+      if (mk === curMk && today.getDate() > state.settings.dueDay + state.settings.graceDays) return state.settings.lateFee;
+      return 0;
+    }
+    function tenantMonth(tenant, mk) {
+      var paid = paidFor(tenant.id, mk);
+      var fee = lateFeeFor(tenant, mk);
+      var total = Number(tenant.rent) + fee;
+      var balance = Math.max(0, total - paid);
+      var status = balance <= 0 ? "paid" : (paid > 0 ? "partial" : "unpaid");
+      return { paid: paid, fee: fee, total: total, balance: balance, status: status };
+    }
+    function billsInMonth(list, mk) { return list.filter(function (b) { return (b.date || "").slice(0, 7) === mk; }); }
+    function monthTotals(mk) {
+      var expected = 0, collected = 0;
+      state.tenants.forEach(function (tn) { expected += Number(tn.rent); collected += Math.min(paidFor(tn.id, mk), Number(tn.rent) + lateFeeFor(tn, mk)); });
+      var exp = billsInMonth(state.bills, mk).reduce(function (s, b) { return s + Number(b.amount); }, 0)
+              + billsInMonth(state.expenses, mk).reduce(function (s, b) { return s + Number(b.amount); }, 0);
+      return { expected: expected, collected: collected, due: Math.max(0, expected - collected), expenses: exp, net: collected - exp };
+    }
+    function toast(msg) {
+      var el = document.getElementById("toast");
+      el.textContent = msg; el.classList.add("show");
+      clearTimeout(el._h); el._h = setTimeout(function () { el.classList.remove("show"); }, 2400);
+    }
+    function download(name, content, type) {
+      var blob = new Blob([content], { type: type || "text/plain;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = name;
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+    }
+    function statusPill(st) {
+      var label = st === "paid" ? t("statusPaid") : st === "partial" ? t("statusPartial") : t("statusUnpaid");
+      return '<span class="pill ' + st + '">' + esc(label) + "</span>";
+    }
+    function icon(name) {
+      var paths = {
+        dash: '<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
+        home: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9h13v-9"/><path d="M10 19v-5h4v5"/>',
+        users: '<circle cx="9" cy="8" r="3.5"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 5.9M17.8 15.4c1.6.7 2.6 2.2 3 4.6"/>',
+        cash: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 9.5h.01M18 14.5h.01"/>',
+        bill: '<path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9.5 8h5M9.5 12h5"/>',
+        chart: '<path d="M4 20V4"/><path d="M4 20h16"/><path d="M8.5 16v-5M13 16V8M17.5 16v-8"/>',
+        search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/>',
+        eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>',
+        gear: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/>'
+      };
+      return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (paths[name] || "") + "</svg>";
+    }
+
+    /* ================= Navigation ================= */
+    var NAV = [
+      ["dashboard", "dash"], ["properties", "home"], ["tenants", "users"], ["payments", "cash"],
+      ["bills", "bill"], ["reports", "chart"], ["bazaar", "search"], ["tenantView", "eye"], ["settings", "gear"]
+    ];
+    function renderNav() {
+      var html = NAV.map(function (n) {
+        return '<button data-nav="' + n[0] + '" class="' + (state.view === n[0] ? "active" : "") + '">' + icon(n[1]) + "<span>" + esc(t(n[0])) + "</span></button>";
+      }).join("");
+      document.getElementById("sideNav").innerHTML = html;
+      document.getElementById("mobileNav").innerHTML = NAV.map(function (n) {
+        return '<button data-nav="' + n[0] + '" class="' + (state.view === n[0] ? "active" : "") + '">' + esc(t(n[0])) + "</button>";
+      }).join("");
+      document.querySelectorAll("[data-nav]").forEach(function (b) {
+        b.addEventListener("click", function () { state.view = b.getAttribute("data-nav"); render(); window.scrollTo(0, 0); });
+      });
+      document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
+    }
+    function head(title, sub, actionsHtml) {
+      return '<div class="page-head"><div><h1>' + esc(title) + '</h1><div class="sub">' + esc(sub) + '</div></div><div class="head-actions">' + (actionsHtml || "") + "</div></div>";
+    }
+    function monthPicker() {
+      return '<span class="monthpick"><label for="monthInput" style="font-weight:600;color:var(--muted);font-size:14px">' + esc(t("thisMonth")) + '</label><input type="month" id="monthInput" value="' + state.month + '" /></span>';
+    }
+    function sampleBanner() {
+      return state.sample ? '<div class="notice">' + esc(t("sampleBanner")) + "</div>" : "";
+    }
+
+    /* ================= Dashboard ================= */
+    function viewDashboard() {
+      var mk = state.month, tot = monthTotals(mk);
+      var pct = tot.expected > 0 ? Math.round(tot.collected / tot.expected * 100) : 0;
+      var overdue = state.tenants.map(function (tn) { return { tn: tn, m: tenantMonth(tn, mk) }; }).filter(function (x) { return x.m.balance > 0; });
+      var recent = state.payments.slice().sort(function (a, b) { return b.date < a.date ? -1 : 1; }).slice(0, 5);
+      var h = head(t("dashboard"), monthLabel(mk), monthPicker());
+      h += sampleBanner();
+      h += '<div class="stats">'
+        + '<div class="stat green"><div class="k">' + esc(t("collected")) + '</div><div class="v">' + money(tot.collected) + '</div><div class="d">' + pct + "% " + esc(t("ofExpected")) + "</div></div>"
+        + '<div class="stat red"><div class="k">' + esc(t("due")) + '</div><div class="v">' + money(tot.due) + '</div><div class="d">' + overdue.length + " " + esc(t("tenantsWord")) + "</div></div>"
+        + '<div class="stat"><div class="k">' + esc(t("expenses")) + '</div><div class="v">' + money(tot.expenses) + '</div><div class="d">' + esc(t("billsWord")) + "</div></div>"
+        + '<div class="stat green"><div class="k">' + esc(t("net")) + '</div><div class="v">' + money(tot.net) + '</div><div class="d">' + esc(monthLabel(mk)) + "</div></div></div>";
+      h += '<div class="card"><div class="card-head"><h2>' + esc(t("collection")) + '</h2><span class="spacer"><strong>' + money(tot.collected) + " / " + money(tot.expected) + '</strong></span></div><div class="bar"><i style="width:' + Math.min(100, pct) + '%"></i></div></div>';
+      h += '<div class="grid2"><div class="card"><h2>' + esc(t("overdueTitle")) + '</h2><div class="hint">' + esc(t("overdueSub")) + "</div>";
+      if (!overdue.length) h += '<div class="empty">' + esc(t("noOverdue")) + "</div>";
+      overdue.forEach(function (x) {
+        var p = propById(x.tn.propertyId);
+        h += '<div class="row-item"><div class="grow"><div class="title">' + esc(x.tn.name) + " " + statusPill(x.m.status) + '</div><div class="meta">' + esc(p ? p.name : "") + " · " + esc(x.tn.unit) + '</div></div><div class="amt">' + money(x.m.balance) + '</div><div class="actions"><button class="btn small" data-pay="' + x.tn.id + '">' + esc(t("pay")) + "</button></div></div>";
+      });
+      h += '</div><div class="card"><h2>' + esc(t("recentPay")) + "</h2>";
+      if (!recent.length) h += '<div class="empty">' + esc(t("noPayments")) + "</div>";
+      recent.forEach(function (p) {
+        var tn = tenantById(p.tenantId);
+        h += '<div class="row-item"><div class="grow"><div class="title">' + esc(tn ? tn.name : "—") + '</div><div class="meta">' + esc(p.date) + " · " + esc(p.method) + " · " + esc(monthLabel(p.month)) + '</div></div><div class="amt">' + money(p.amount) + '</div><div class="actions"><button class="btn small ghost" data-receipt="' + p.id + '">' + esc(t("receipt")) + "</button></div></div>";
+      });
+      h += '</div></div>';
+      h += '<div class="card"><h2>' + esc(t("quickAdd")) + '</h2><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">'
+        + '<button class="btn" data-act="addProperty">' + esc(t("addProperty")) + "</button>"
+        + '<button class="btn" data-act="addTenant">' + esc(t("addTenant")) + "</button>"
+        + '<button class="btn" data-act="addBill">' + esc(t("addBill")) + "</button></div></div>";
+      return h;
+    }
+
+    /* ================= Properties ================= */
+    function viewProperties() {
+      var h = head(t("properties"), t("propSub"), '<button class="btn" data-act="addProperty">+ ' + esc(t("addProperty")) + "</button>");
+      h += sampleBanner();
+      if (!state.properties.length) h += '<div class="card"><div class="empty">' + esc(t("noProps")) + "</div></div>";
+      state.properties.forEach(function (p) {
+        var tns = state.tenants.filter(function (x) { return x.propertyId === p.id; });
+        var roll = tns.reduce(function (s, x) { return s + Number(x.rent); }, 0);
+        h += '<div class="card"><div class="card-head"><div><h2>' + esc(p.name) + '</h2><div class="hint">' + esc(p.address) + " · " + esc(p.type) + '</div></div><span class="spacer">'
+          + '<button class="btn small ghost" data-editprop="' + p.id + '">' + esc(t("edit")) + "</button>"
+          + '<button class="btn small danger" data-delprop="' + p.id + '">' + esc(t("del")) + "</button></span></div>"
+          + '<div class="kv"><span class="k">' + esc(t("tenantsWord")) + '</span><span class="v">' + tns.length + "</span></div>"
+          + '<div class="kv"><span class="k">' + esc(t("monthlyRentRoll")) + '</span><span class="v">' + money(roll) + "</span></div>";
+        tns.forEach(function (tn) {
+          var m = tenantMonth(tn, state.month);
+          h += '<div class="row-item"><div class="grow"><div class="title">' + esc(tn.name) + " " + statusPill(m.status) + '</div><div class="meta">' + esc(tn.unit) + " · " + money(tn.rent) + '</div></div><div class="actions"><button class="btn small" data-pay="' + tn.id + '">' + esc(t("pay")) + "</button></div></div>";
+        });
+        h += '<div style="margin-top:12px"><button class="btn small ghost" data-addtenant="' + p.id + '">+ ' + esc(t("addUnit")) + "</button></div></div>";
+      });
+      return h;
+    }
+
+    /* ================= Tenants ================= */
+    function viewTenants() {
+      var h = head(t("tenants"), t("tenantSub"),
+        '<input type="text" id="tenantSearch" placeholder="' + esc(t("searchPh")) + '" style="width:230px" /> <button class="btn" data-act="addTenant">+ ' + esc(t("addTenant")) + "</button>");
+      h += sampleBanner();
+      if (!state.tenants.length) h += '<div class="card"><div class="empty">' + esc(t("noTenants")) + "</div></div>";
+      h += '<div id="tenantList">';
+      state.tenants.forEach(function (tn) { h += tenantCard(tn); });
+      h += "</div>";
+      return h;
+    }
+    function tenantCard(tn) {
+      var p = propById(tn.propertyId);
+      var m = tenantMonth(tn, state.month);
+      var depDue = Math.max(0, Number(tn.deposit || 0) - Number(tn.depositPaid || 0));
+      var h = '<div class="card" data-search="' + esc((tn.name + " " + tn.unit + " " + tn.phone).toLowerCase()) + '"><div class="card-head"><div><h3>' + esc(tn.name) + " " + statusPill(m.status) + '</h3><div class="hint">' + esc(p ? p.name : "") + " · " + esc(tn.unit) + " · " + esc(tn.phone) + '</div></div><span class="spacer">'
+        + '<button class="btn small" data-pay="' + tn.id + '">' + esc(t("pay")) + "</button>"
+        + '<button class="btn small ghost" data-history="' + tn.id + '">' + esc(t("history")) + "</button>"
+        + '<button class="btn small ghost" data-edittenant="' + tn.id + '">' + esc(t("edit")) + "</button>"
+        + '<button class="btn small danger" data-deltenant="' + tn.id + '">' + esc(t("del")) + "</button></span></div>"
+        + '<div class="grid3">'
+        + '<div><div class="hint">' + esc(t("rent")) + " · " + esc(monthLabel(state.month)) + '</div><strong>' + money(m.total) + "</strong>" + (m.fee ? ' <span class="hint">(' + esc(t("rent")) + " " + money(tn.rent) + " + " + esc(t("lateFee")) + " " + money(m.fee) + ")</span>" : "") + "</div>"
+        + '<div><div class="hint">' + esc(t("paid")) + '</div><strong>' + money(m.paid) + "</strong></div>"
+        + '<div><div class="hint">' + esc(t("balance")) + '</div><strong style="color:' + (m.balance > 0 ? "var(--red)" : "var(--accent)") + '">' + money(m.balance) + "</strong></div></div>"
+        + '<div class="kv" style="margin-top:8px"><span class="k">' + esc(t("deposit")) + '</span><span class="v">' + money(tn.depositPaid) + " / " + money(tn.deposit) + (depDue > 0 ? ' · <span style="color:var(--red)">' + money(depDue) + " " + esc(t("due")) + "</span>" : "") + "</span></div>"
+        + '<div class="kv"><span class="k">' + esc(t("moveIn")) + '</span><span class="v">' + esc(tn.moveIn || "—") + "</span></div>"
+        + '<div class="kv"><span class="k">' + esc(t("dueDay")) + '</span><span class="v">' + state.settings.dueDay + "</span></div></div>";
+      return h;
+    }
+
+    /* ================= Payments ================= */
+    function viewPayments() {
+      var mk = state.month;
+      var h = head(t("payments"), t("paySub"), monthPicker());
+      h += sampleBanner();
+      var pend = state.onlinePayments.filter(function (o) { return o.status === "pending"; });
+      if (pend.length) {
+        h += '<div class="card"><h2>' + esc(t("pendingOnline")) + ' <span class="pill partial">' + pend.length + '</span></h2><div class="hint">' + esc(t("pendingSub")) + "</div>";
+        pend.forEach(function (o) {
+          var tn = tenantById(o.tenantId);
+          h += '<div class="row-item"><div class="grow"><div class="title">' + esc(tn ? tn.name : "—") + '</div><div class="meta">' + esc(o.method) + " · " + esc(t("trx")) + ": " + esc(o.trxId) + " · " + esc(monthLabel(o.month)) + '</div></div><div class="amt">' + money(o.amount) + '</div><div class="actions"><button class="btn small" data-confirm="' + o.id + '">' + esc(t("confirm")) + '</button><button class="btn small danger" data-reject="' + o.id + '">' + esc(t("reject")) + "</button></div></div>";
+        });
+        h += "</div>";
+      }
+      h += '<div class="card"><h2>' + esc(t("allTenants")) + "</h2>";
+      if (!state.tenants.length) h += '<div class="empty">' + esc(t("noTenants")) + "</div>";
+      state.tenants.forEach(function (tn) {
+        var m = tenantMonth(tn, mk);
+        var p = propById(tn.propertyId);
+        h += '<div class="row-item"><div class="grow"><div class="title">' + esc(tn.name) + " " + statusPill(m.status) + '</div><div class="meta">' + esc(p ? p.name : "") + " · " + esc(tn.unit) + " · " + esc(t("paid")) + " " + money(m.paid) + " / " + money(m.total) + '</div></div><div class="amt">' + money(m.balance) + '</div><div class="actions"><button class="btn small" data-pay="' + tn.id + '">' + esc(t("recordPay")) + '</button><button class="btn small ghost" data-history="' + tn.id + '">' + esc(t("history")) + "</button></div></div>";
+      });
+      h += "</div>";
+      var mnt = state.maintenance.slice().sort(function (a, b) { return b.date < a.date ? -1 : 1; });
+      h += '<div class="card"><h2>' + esc(t("maintTitle")) + "</h2>";
+      if (!mnt.length) h += '<div class="empty">' + esc(t("noBills")) + "</div>";
+      mnt.forEach(function (r) {
+        var tn = tenantById(r.tenantId);
+        var pillCls = r.status === "done" ? "paid" : r.status === "progress" ? "partial" : "unpaid";
+        var pillTxt = r.status === "done" ? t("stDone") : r.status === "progress" ? t("stProgress") : t("stNew");
+        h += '<div class="row-item"><div class="grow"><div class="title">' + esc(r.subject) + ' <span class="pill ' + pillCls + '">' + esc(pillTxt) + '</span></div><div class="meta">' + esc(tn ? tn.name + " · " + tn.unit : "") + " · " + esc(r.date) + " — " + esc(r.details) + '</div></div><div class="actions">'
+          + (r.status !== "progress" && r.status !== "done" ? '<button class="btn small ghost" data-mnt="' + r.id + ':progress">' + esc(t("stProgress")) + "</button>" : "")
+          + (r.status !== "done" ? '<button class="btn small" data-mnt="' + r.id + ':done">' + esc(t("stDone")) + "</button>" : "")
+          + "</div></div>";
+      });
+      h += "</div>";
+      return h;
+    }
+
+    /* ================= Bills & Expenses ================= */
+    function billRows(list, kind) {
+      var cats = kind === "bill" ? t("billCats") : t("expCats");
+      if (!list.length) return '<div class="empty">' + esc(t("noBills")) + "</div>";
+      var h = "";
+      list.slice().sort(function (a, b) { return b.date < a.date ? -1 : 1; }).forEach(function (b) {
+        var p = propById(b.propertyId);
+        h += '<div class="row-item"><div class="grow"><div class="title">' + esc(cats[b.category] || "") + '</div><div class="meta">' + esc(p ? p.name : "—") + " · " + esc(b.date) + (b.note ? " — " + esc(b.note) : "") + '</div></div><div class="amt">' + money(b.amount) + '</div><div class="actions"><button class="btn small danger" data-delbill="' + kind + ":" + b.id + '">' + esc(t("del")) + "</button></div></div>";
+      });
+      return h;
+    }
+    function viewBills() {
+      var mk = state.month;
+      var bl = billsInMonth(state.bills, mk), ex = billsInMonth(state.expenses, mk);
+      var bt = bl.reduce(function (s, b) { return s + Number(b.amount); }, 0);
+      var et = ex.reduce(function (s, b) { return s + Number(b.amount); }, 0);
+      var h = head(t("bills"), t("billsSub"), monthPicker() + ' <button class="btn" data-act="addBill">+ ' + esc(t("addBill")) + "</button>");
+      h += sampleBanner();
+      h += '<div class="grid2"><div class="card"><div class="card-head"><h2>' + esc(t("billsTitle")) + '</h2><span class="spacer"><strong>' + money(bt) + '</strong></span></div>' + billRows(bl, "bill") + "</div>"
+         + '<div class="card"><div class="card-head"><h2>' + esc(t("expTitle")) + '</h2><span class="spacer"><strong>' + money(et) + '</strong></span></div>' + billRows(ex, "exp") + "</div></div>";
+      return h;
+    }
+
+    /* ================= Reports ================= */
+    function viewReports() {
+      var mk = state.month, tot = monthTotals(mk);
+      var year = mk.slice(0, 4);
+      var h = head(t("reports"), t("repSub"), monthPicker() + ' <button class="btn ghost" data-act="csv">⬇ ' + esc(t("exportCsv")) + "</button>");
+      h += '<div class="stats">'
+        + '<div class="stat green"><div class="k">' + esc(t("collected")) + '</div><div class="v">' + money(tot.collected) + "</div></div>"
+        + '<div class="stat"><div class="k">' + esc(t("expected")) + '</div><div class="v">' + money(tot.expected) + "</div></div>"
+        + '<div class="stat"><div class="k">' + esc(t("expenses")) + '</div><div class="v">' + money(tot.expenses) + "</div></div>"
+        + '<div class="stat green"><div class="k">' + esc(t("net")) + '</div><div class="v">' + money(tot.net) + "</div></div></div>";
+      h += '<div class="card"><h2>' + esc(t("perProp")) + '</h2><div class="tbl-scroll"><table class="tbl"><tr><th>' + esc(t("property")) + "</th><th class='num'>" + esc(t("expected")) + "</th><th class='num'>" + esc(t("collected")) + "</th><th class='num'>" + esc(t("due")) + "</th></tr>";
+      state.properties.forEach(function (p) {
+        var tns = state.tenants.filter(function (x) { return x.propertyId === p.id; });
+        var e = 0, c = 0;
+        tns.forEach(function (tn) { var m = tenantMonth(tn, mk); e += m.total; c += m.paid; });
+        h += "<tr><td>" + esc(p.name) + "</td><td class='num'>" + money(e) + "</td><td class='num'>" + money(c) + "</td><td class='num'>" + money(Math.max(0, e - c)) + "</td></tr>";
+      });
+      h += "</table></div></div>";
+      var yInc = 0, yExp = 0;
+      h += '<div class="card"><h2>' + esc(t("yearTitle")) + " · " + year + '</h2><div class="tbl-scroll"><table class="tbl"><tr><th>' + esc(t("monthCol")) + "</th><th class='num'>" + esc(t("collectedCol")) + "</th><th class='num'>" + esc(t("expCol")) + "</th><th class='num'>" + esc(t("netCol")) + "</th></tr>";
+      for (var i = 1; i <= 12; i++) {
+        var mmk = year + "-" + String(i).padStart(2, "0");
+        var mt = monthTotals(mmk);
+        yInc += mt.collected; yExp += mt.expenses;
+        h += "<tr><td>" + esc(monthLabel(mmk)) + "</td><td class='num'>" + money(mt.collected) + "</td><td class='num'>" + money(mt.expenses) + "</td><td class='num'>" + money(mt.net) + "</td></tr>";
+      }
+      h += '<tr class="total"><td>' + esc(t("total")) + "</td><td class='num'>" + money(yInc) + "</td><td class='num'>" + money(yExp) + "</td><td class='num'>" + money(yInc - yExp) + "</td></tr></table></div></div>";
+      h += '<div class="card"><h2>' + esc(t("taxTitle")) + '</h2>'
+        + '<div class="kv"><span class="k">' + esc(t("income")) + '</span><span class="v">' + money(yInc) + "</span></div>"
+        + '<div class="kv"><span class="k">' + esc(t("deductible")) + '</span><span class="v">' + money(yExp) + "</span></div>"
+        + '<div class="kv"><span class="k">' + esc(t("net")) + '</span><span class="v">' + money(yInc - yExp) + "</span></div></div>";
+      return h;
+    }
+
+    /* ================= Bazaar ================= */
+    function viewBazaar() {
+      var h = head(t("bazaar"), t("bazaarSub"), '<button class="btn" data-act="addAd">+ ' + esc(t("postAd")) + "</button>");
+      h += '<div style="margin-bottom:16px"><span class="seg"><button data-btab="rent" class="' + (state.bazaarTab === "rent" ? "active" : "") + '">' + esc(t("rentAds")) + '</button><button data-btab="wanted" class="' + (state.bazaarTab === "wanted" ? "active" : "") + '">' + esc(t("wantedAds")) + "</button></span></div>";
+      var ads = state.ads.filter(function (a) { return a.kind === state.bazaarTab; });
+      if (!ads.length) h += '<div class="card"><div class="empty">' + esc(t("noAds")) + "</div></div>";
+      h += '<div class="grid2">';
+      ads.forEach(function (a) {
+        h += '<div class="card ad-card"><div class="card-head"><h3>' + esc(a.title) + '</h3><span class="spacer"><span class="price">' + money(a.amount) + '</span></span></div>'
+          + '<div class="kv"><span class="k">' + esc(t("area")) + '</span><span class="v">' + esc(a.area) + "</span></div>"
+          + '<div class="kv"><span class="k">' + esc(t("rooms")) + '</span><span class="v">' + esc(a.rooms) + "</span></div>"
+          + (a.note ? '<p class="hint" style="margin:10px 0">' + esc(a.note) + "</p>" : "")
+          + '<div style="display:flex;gap:8px;margin-top:10px"><a class="btn small" href="tel:' + esc(a.phone) + '">📞 ' + esc(t("call")) + " · " + esc(a.phone) + '</a><button class="btn small danger" data-delad="' + a.id + '">' + esc(t("del")) + "</button></div></div>";
+      });
+      h += "</div>";
+      return h;
+    }
+
+    /* ================= Tenant View ================= */
+    function viewTenant() {
+      var h = head(t("tenantView"), t("tenantViewSub"), "");
+      if (!state.tenants.length) { h += '<div class="card"><div class="empty">' + esc(t("noTenants")) + "</div></div>"; return h; }
+      var sel = '<label class="f" style="max-width:340px">' + esc(t("pickTenant")) + '<select id="tenantPickSel">' + state.tenants.map(function (tn) {
+        return '<option value="' + tn.id + '"' + (tn.id === state.tenantPick ? " selected" : "") + ">" + esc(tn.name) + " · " + esc(tn.unit) + "</option>";
+      }).join("") + "</select></label>";
+      var tn = tenantById(state.tenantPick) || state.tenants[0];
+      var p = propById(tn.propertyId);
+      var m = tenantMonth(tn, state.month);
+      h += '<div class="card">' + sel
+        + "<h2>" + esc(tn.name) + " " + statusPill(m.status) + '</h2><div class="hint">' + esc(p ? p.name + " · " + p.address : "") + " · " + esc(tn.unit) + "</div>"
+        + '<div class="grid3" style="margin-top:14px">'
+        + '<div><div class="hint">' + esc(t("yourRent")) + '</div><strong style="font-size:20px">' + money(m.total) + "</strong></div>"
+        + '<div><div class="hint">' + esc(t("paid")) + '</div><strong style="font-size:20px">' + money(m.paid) + "</strong></div>"
+        + '<div><div class="hint">' + esc(t("balance")) + '</div><strong style="font-size:20px;color:' + (m.balance > 0 ? "var(--red)" : "var(--accent)") + '">' + money(m.balance) + "</strong></div></div></div>";
+
+      var s = state.settings;
+      var methods = [["bKash", s.bkash], ["Nagad", s.nagad], ["Rocket", s.rocket], ["UPI", s.upi], ["Bank", s.bank]].filter(function (x) { return x[1]; });
+      h += '<div class="grid2"><div class="card"><h2>' + esc(t("payOnline")) + '</h2><div class="hint">' + esc(t("payOnlineSub")) + "</div>";
+      if (!methods.length) h += '<div class="empty">' + esc(t("payNumsTitle")) + " —</div>";
+      else {
+        methods.forEach(function (mm) { h += '<div class="kv"><span class="k">' + esc(mm[0]) + '</span><span class="v">' + esc(mm[1]) + "</span></div>"; });
+        h += '<form id="trxForm" style="margin-top:14px"><label class="f">' + esc(t("method")) + '<select id="trxMethod">' + methods.map(function (mm) { return "<option>" + esc(mm[0]) + "</option>"; }).join("") + '</select></label>'
+          + '<label class="f">' + esc(t("amount")) + '<input type="number" id="trxAmount" min="1" value="' + m.balance + '" /></label>'
+          + '<label class="f">' + esc(t("trx")) + '<input type="text" id="trxId" required placeholder="e.g. 9HX7K2LM1P" /></label>'
+          + '<button class="btn" type="submit">' + esc(t("submitTrx")) + "</button></form>";
+        var mine = state.onlinePayments.filter(function (o) { return o.tenantId === tn.id; });
+        mine.forEach(function (o) {
+          var cls = o.status === "confirmed" ? "paid" : o.status === "rejected" ? "unpaid" : "partial";
+          var lbl = o.status === "confirmed" ? t("statusConfirmed") : o.status === "rejected" ? t("statusRejected") : t("statusPending");
+          h += '<div class="row-item"><div class="grow"><div class="title">' + money(o.amount) + ' <span class="pill ' + cls + '">' + esc(lbl) + '</span></div><div class="meta">' + esc(o.method) + " · " + esc(t("trx")) + ": " + esc(o.trxId) + "</div></div></div>";
+        });
+      }
+      h += '</div><div class="card"><h2>' + esc(t("maintTitle")) + '</h2><div class="hint">' + esc(t("maintSub")) + "</div>"
+        + '<form id="mntForm" style="margin-top:12px"><label class="f">' + esc(t("subject")) + '<input type="text" id="mntSubject" required placeholder="Plumbing, Electrical, Water…" /></label>'
+        + '<label class="f">' + esc(t("details")) + '<textarea id="mntDetails" rows="2" required></textarea></label>'
+        + '<button class="btn" type="submit">' + esc(t("maintNew")) + "</button></form>";
+      state.maintenance.filter(function (r) { return r.tenantId === tn.id; }).forEach(function (r) {
+        var cls = r.status === "done" ? "paid" : r.status === "progress" ? "partial" : "unpaid";
+        var lbl = r.status === "done" ? t("stDone") : r.status === "progress" ? t("stProgress") : t("stNew");
+        h += '<div class="row-item"><div class="grow"><div class="title">' + esc(r.subject) + ' <span class="pill ' + cls + '">' + esc(lbl) + '</span></div><div class="meta">' + esc(r.date) + " — " + esc(r.details) + "</div></div></div>";
+      });
+      h += "</div></div>";
+      h += '<div class="card"><h2>' + esc(t("yourReceipts")) + "</h2>";
+      var pays = state.payments.filter(function (x) { return x.tenantId === tn.id; }).sort(function (a, b) { return b.date < a.date ? -1 : 1; });
+      if (!pays.length) h += '<div class="empty">' + esc(t("noReceipts")) + "</div>";
+      pays.forEach(function (pp) {
+        h += '<div class="row-item"><div class="grow"><div class="title">' + money(pp.amount) + '</div><div class="meta">' + esc(monthLabel(pp.month)) + " · " + esc(pp.date) + " · " + esc(pp.method) + '</div></div><div class="actions"><button class="btn small ghost" data-receipt="' + pp.id + '">' + esc(t("receipt")) + "</button></div></div>";
+      });
+      h += "</div>";
+      return h;
+    }
+
+    /* ================= Settings ================= */
+    function viewSettings() {
+      var s = state.settings;
+      var h = head(t("settings"), t("settingsSub"), "");
+      if (fbUser && fbUser.emailVerified) {
+        h += '<div class="card"><h2>' + esc(t("accountTitle")) + '</h2><div class="kv"><span class="k">' + esc(t("email")) + '</span><span class="v">' + esc(fbUser.email) + '</span></div><div class="kv"><span class="k">' + esc(t("status")) + '</span><span class="v">' + esc(cloudStatus === "error" ? t("cloudError") : cloudStatus === "saving" || cloudStatus === "loading" ? t("cloudSaving") : t("cloudSaved")) + '</span></div><p class="hint">' + esc(t("dataInCloud")) + '</p><button class="btn ghost" data-act="logout" style="margin-top:10px">' + esc(t("logout")) + "</button></div>";
+      } else if (fbUser && !fbUser.emailVerified) {
+        h += '<div class="card"><h2>' + esc(t("verifyTitle")) + '</h2><p class="hint">' + esc(t("verifyMsg")) + '</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn" data-act="verify">' + esc(t("resendVerify")) + '</button><button class="btn ghost" data-act="logout">' + esc(t("logout")) + "</button></div></div>";
+      } else {
+        h += '<div class="card"><h2>' + esc(t("accountTitle")) + '</h2><p class="hint">' + esc(t("guestMode")) + '</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn" data-act="login">' + esc(t("login")) + '</button><button class="btn ghost" data-act="register">' + esc(t("register")) + "</button></div></div>";
+      }
+      h += '<div class="card"><h2>' + esc(t("lateFeeTitle")) + '</h2><form id="feeForm"><div class="form2">'
+        + '<label class="f">' + esc(t("lateFeeAmt")) + '<input type="number" id="setFee" min="0" value="' + s.lateFee + '" /></label>'
+        + '<label class="f">' + esc(t("graceDays")) + '<input type="number" id="setGrace" min="0" value="' + s.graceDays + '" /></label>'
+        + '<label class="f">' + esc(t("dueDayLabel")) + '<input type="number" id="setDue" min="1" max="28" value="' + s.dueDay + '" /></label></div>'
+        + '<button class="btn" type="submit">' + esc(t("save")) + "</button></form></div>";
+      h += '<div class="card"><h2>' + esc(t("payNumsTitle")) + '</h2><form id="payNumForm"><div class="form2">'
+        + '<label class="f">bKash<input type="text" id="pnBkash" value="' + esc(s.bkash) + '" placeholder="01XXXXXXXXX" /></label>'
+        + '<label class="f">Nagad<input type="text" id="pnNagad" value="' + esc(s.nagad) + '" placeholder="01XXXXXXXXX" /></label>'
+        + '<label class="f">Rocket<input type="text" id="pnRocket" value="' + esc(s.rocket) + '" placeholder="01XXXXXXXXX" /></label>'
+        + '<label class="f">UPI<input type="text" id="pnUpi" value="' + esc(s.upi) + '" placeholder="name@upi" /></label>'
+        + '<label class="f" class="full">Bank<input type="text" id="pnBank" value="' + esc(s.bank) + '" placeholder="Bank, branch, account no." /></label></div>'
+        + '<button class="btn" type="submit">' + esc(t("save")) + "</button></form></div>";
+      h += '<div class="card"><h2>' + esc(t("backupTitle")) + '</h2><p class="hint">' + esc(t("backupSub")) + '</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">'
+        + '<button class="btn" data-act="backup">⬇ ' + esc(t("downloadBackup")) + "</button>"
+        + '<button class="btn ghost" data-act="import">' + esc(t("importBackup")) + "</button></div></div>";
+      if (state.sample) h += '<div class="card"><h2>' + esc(t("clearSample")) + '</h2><p class="hint">' + esc(t("clearSampleSub")) + '</p><button class="btn danger" data-act="clearSample" style="margin-top:10px">' + esc(t("clearSample")) + "</button></div>";
+      return h;
+    }
+
+    /* ================= Modal & forms ================= */
+    var overlay = document.getElementById("overlay");
+    var modalBox = document.getElementById("modalBox");
+    function openModal(html, wide) {
+      modalBox.className = "modal" + (wide ? " wide" : "");
+      modalBox.innerHTML = html;
+      overlay.classList.add("open");
+    }
+    function closeModal() { overlay.classList.remove("open"); modalBox.innerHTML = ""; }
+    overlay.addEventListener("click", function (e) { if (e.target === overlay) closeModal(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
+    function modalFoot(saveLabel) {
+      return '<div class="foot"><button type="button" class="btn ghost" data-close="1">' + esc(t("cancel")) + '</button><button type="submit" class="btn">' + esc(saveLabel || t("save")) + "</button></div>";
+    }
+    function wireClose() {
+      modalBox.querySelectorAll("[data-close]").forEach(function (b) { b.addEventListener("click", closeModal); });
+    }
+    function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; }
+    function num(id) { return Number(val(id)) || 0; }
+
+    function propertyForm(p) {
+      openModal('<h2>' + esc(p ? t("edit") + " · " + t("property") : t("addProperty")) + '</h2><form id="propForm">'
+        + '<label class="f">' + esc(t("name")) + '<input type="text" id="pfName" required value="' + esc(p ? p.name : "") + '" placeholder="e.g. Green View Bhaban" /></label>'
+        + '<label class="f">' + esc(t("address")) + '<input type="text" id="pfAddr" value="' + esc(p ? p.address : "") + '" placeholder="House, Road, Area, City" /></label>'
+        + '<label class="f">' + esc(t("type")) + '<select id="pfType">'
+        + ["Building", "House", "Flat", "Shop", "Other"].map(function (x) { return "<option" + (p && p.type === x ? " selected" : "") + ">" + x + "</option>"; }).join("")
+        + "</select></label>" + modalFoot() + "</form>");
+      wireClose();
+      document.getElementById("propForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (p) { p.name = val("pfName"); p.address = val("pfAddr"); p.type = val("pfType"); }
+        else state.properties.push({ id: uid("prop"), name: val("pfName"), address: val("pfAddr"), type: val("pfType") });
+        closeModal(); toast(t("saved")); render();
+      });
+    }
+    function tenantForm(tn, presetProp) {
+      if (!state.properties.length) { propertyForm(null); return; }
+      openModal('<h2>' + esc(tn ? t("edit") + " · " + t("tenants") : t("addTenant")) + '</h2><form id="tenForm"><div class="form2">'
+        + '<label class="f full">' + esc(t("name")) + '<input type="text" id="tfName" required value="' + esc(tn ? tn.name : "") + '" /></label>'
+        + '<label class="f">' + esc(t("property")) + '<select id="tfProp">' + state.properties.map(function (p) {
+            return '<option value="' + p.id + '"' + ((tn ? tn.propertyId : presetProp) === p.id ? " selected" : "") + ">" + esc(p.name) + "</option>";
+          }).join("") + "</select></label>"
+        + '<label class="f">' + esc(t("unit")) + '<input type="text" id="tfUnit" required value="' + esc(tn ? tn.unit : "") + '" placeholder="Flat 2A" /></label>'
+        + '<label class="f">' + esc(t("phone")) + '<input type="tel" id="tfPhone" value="' + esc(tn ? tn.phone : "") + '" placeholder="+8801XXXXXXXXX" /></label>'
+        + '<label class="f">' + esc(t("rent")) + " (" + esc(cur().code) + ')<input type="number" id="tfRent" min="0" required value="' + (tn ? tn.rent : "") + '" /></label>'
+        + '<label class="f">' + esc(t("deposit")) + " — " + esc(t("total")) + '<input type="number" id="tfDep" min="0" value="' + (tn ? tn.deposit : "") + '" /></label>'
+        + '<label class="f">' + esc(t("deposit")) + " — " + esc(t("paid")) + '<input type="number" id="tfDepPaid" min="0" value="' + (tn ? tn.depositPaid : "") + '" /></label>'
+        + '<label class="f">' + esc(t("moveIn")) + '<input type="date" id="tfMove" value="' + (tn ? tn.moveIn : todayISO()) + '" /></label>'
+        + "</div>" + modalFoot() + "</form>");
+      wireClose();
+      document.getElementById("tenForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var data = { name: val("tfName"), propertyId: val("tfProp"), unit: val("tfUnit"), phone: val("tfPhone"), rent: num("tfRent"), deposit: num("tfDep"), depositPaid: num("tfDepPaid"), moveIn: val("tfMove") };
+        if (tn) { Object.keys(data).forEach(function (k) { tn[k] = data[k]; }); }
+        else { data.id = uid("ten"); state.tenants.push(data); if (!state.tenantPick) state.tenantPick = data.id; }
+        closeModal(); toast(t("saved")); render();
+      });
+    }
+    function payForm(tn) {
+      var m = tenantMonth(tn, state.month);
+      openModal('<h2>' + esc(t("recordPay")) + '</h2><p class="hint" style="margin-top:-8px">' + esc(tn.name) + " · " + esc(tn.unit) + " · " + esc(monthLabel(state.month)) + " · " + esc(t("balance")) + ": <strong>" + money(m.balance) + "</strong></p>"
+        + '<form id="payForm"><label class="f">' + esc(t("amount")) + " (" + esc(cur().code) + ')<input type="number" id="payAmt" min="1" required value="' + (m.balance || tn.rent) + '" /></label>'
+        + '<label class="f">' + esc(t("thisMonth")) + '<input type="month" id="payMonth" value="' + state.month + '" /></label>'
+        + '<label class="f">' + esc(t("method")) + '<select id="payMethod"><option>Cash</option><option>bKash</option><option>Nagad</option><option>Rocket</option><option>Bank</option><option>UPI</option><option>Other</option></select></label>'
+        + '<label class="f">' + esc(t("date")) + '<input type="date" id="payDate" value="' + todayISO() + '" /></label>'
+        + '<label class="f">' + esc(t("note")) + '<input type="text" id="payNote" /></label>'
+        + modalFoot(t("save")) + "</form>");
+      wireClose();
+      document.getElementById("payForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var rec = { id: uid("pay"), tenantId: tn.id, month: val("payMonth") || state.month, amount: num("payAmt"), date: val("payDate") || todayISO(), method: val("payMethod"), note: val("payNote") };
+        state.payments.push(rec);
+        closeModal(); toast(t("saved"));
+        render();
+        receiptModal(rec);
+      });
+    }
+    function billForm() {
+      if (!state.properties.length) { propertyForm(null); return; }
+      var kindOpts = '<option value="bill">' + esc(t("billsTitle")) + '</option><option value="exp">' + esc(t("expTitle")) + "</option>";
+      openModal('<h2>' + esc(t("addBill")) + '</h2><form id="billForm"><div class="form2">'
+        + '<label class="f">' + esc(t("type")) + '<select id="bfKind">' + kindOpts + "</select></label>"
+        + '<label class="f">' + esc(t("category")) + '<select id="bfCat"></select></label>'
+        + '<label class="f full">' + esc(t("property")) + '<select id="bfProp">' + state.properties.map(function (p) { return '<option value="' + p.id + '">' + esc(p.name) + "</option>"; }).join("") + "</select></label>"
+        + '<label class="f">' + esc(t("amount")) + " (" + esc(cur().code) + ')<input type="number" id="bfAmt" min="1" required /></label>'
+        + '<label class="f">' + esc(t("date")) + '<input type="date" id="bfDate" value="' + todayISO() + '" /></label>'
+        + '<label class="f full">' + esc(t("note")) + '<input type="text" id="bfNote" /></label>'
+        + "</div>" + modalFoot() + "</form>");
+      wireClose();
+      var catSel = document.getElementById("bfCat");
+      function fillCats() {
+        var cats = val("bfKind") === "bill" ? t("billCats") : t("expCats");
+        catSel.innerHTML = cats.map(function (c, i) { return '<option value="' + i + '">' + esc(c) + "</option>"; }).join("");
+      }
+      document.getElementById("bfKind").addEventListener("change", fillCats);
+      fillCats();
+      document.getElementById("billForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var rec = { id: uid("x"), propertyId: val("bfProp"), category: Number(val("bfCat")), amount: num("bfAmt"), date: val("bfDate") || todayISO(), note: val("bfNote") };
+        if (val("bfKind") === "bill") { rec.id = uid("bill"); state.bills.push(rec); } else { rec.id = uid("exp"); state.expenses.push(rec); }
+        closeModal(); toast(t("saved")); render();
+      });
+    }
+    function adForm() {
+      openModal('<h2>' + esc(t("postAd")) + '</h2><form id="adForm"><div class="form2">'
+        + '<label class="f">' + esc(t("type")) + '<select id="afKind"><option value="rent">' + esc(t("rentAds")) + '</option><option value="wanted">' + esc(t("wantedAds")) + "</select></label>"
+        + '<label class="f">' + esc(t("budget")) + " (" + esc(cur().code) + ')<input type="number" id="afAmt" min="0" required /></label>'
+        + '<label class="f full">' + esc(t("subject")) + '<input type="text" id="afTitle" required placeholder="2-bed flat near lake" /></label>'
+        + '<label class="f">' + esc(t("area")) + '<input type="text" id="afArea" required placeholder="Dhanmondi, Dhaka" /></label>'
+        + '<label class="f">' + esc(t("rooms")) + '<input type="text" id="afRooms" placeholder="2 bed · 2 bath" /></label>'
+        + '<label class="f">' + esc(t("phone")) + '<input type="tel" id="afPhone" required placeholder="+8801XXXXXXXXX" /></label>'
+        + '<label class="f">' + esc(t("note")) + '<input type="text" id="afNote" /></label>'
+        + "</div>" + modalFoot(t("postAd")) + "</form>");
+      wireClose();
+      document.getElementById("adForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        state.ads.push({ id: uid("ad"), kind: val("afKind"), title: val("afTitle"), area: val("afArea"), rooms: val("afRooms"), amount: num("afAmt"), phone: val("afPhone"), note: val("afNote") });
+        state.bazaarTab = val("afKind");
+        closeModal(); toast(t("saved")); render();
+      });
+    }
+
+    /* ================= Receipt ================= */
+    function receiptText(pay) {
+      var tn = tenantById(pay.tenantId); var p = tn ? propById(tn.propertyId) : null;
+      var m = tn ? tenantMonth(tn, pay.month) : { balance: 0 };
+      var lines = [
+        "================================",
+        "        " + t("rentReceipt"),
+        "        Bhara Sathi · ভাড়া সাথী",
+        "================================",
+        t("date") + ": " + pay.date,
+        t("receivedFrom") + ": " + (tn ? tn.name : "—"),
+        (p ? t("property") + ": " + p.name : ""),
+        (tn ? t("unit") + ": " + tn.unit : ""),
+        t("forMonth") + ": " + monthLabel(pay.month),
+        "--------------------------------",
+        t("rent") + ": " + money(pay.amount),
+        t("method") + ": " + pay.method,
+        (pay.note ? t("note") + ": " + pay.note : ""),
+        "--------------------------------",
+        t("balance") + " (" + monthLabel(pay.month) + "): " + money(m.balance),
+        "",
+        t("landlord") + ": ____________________"
+      ];
+      return lines.filter(function (x) { return x !== ""; }).join("\n");
+    }
+    function receiptModal(pay) {
+      var txt = receiptText(pay);
+      openModal('<h2>' + esc(t("rentReceipt")) + '</h2><div class="receipt"><div class="r-head"><div class="shop">ভাড়া সাথী · Bhara Sathi</div><div class="hint">' + esc(t("rentReceipt")) + '</div></div><pre style="white-space:pre-wrap;font:inherit;margin:0">' + esc(txt.split("\n").slice(4).join("\n")) + '</pre></div>'
+        + '<div class="foot"><button type="button" class="btn ghost" data-close="1">' + esc(t("close")) + '</button>'
+        + '<button type="button" class="btn ghost" id="rcCopy">' + esc(t("copy")) + '</button>'
+        + '<button type="button" class="btn" id="rcDl">⬇ ' + esc(t("download")) + "</button></div>", true);
+      wireClose();
+      document.getElementById("rcDl").addEventListener("click", function () { download("rent-receipt-" + pay.month + ".txt", txt); });
+      document.getElementById("rcCopy").addEventListener("click", function () {
+        if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { toast(t("copied")); });
+      });
+    }
+    function historyModal(tn) {
+      var pays = state.payments.filter(function (x) { return x.tenantId === tn.id; }).sort(function (a, b) { return b.date < a.date ? -1 : 1; });
+      var h = '<h2>' + esc(t("history")) + " · " + esc(tn.name) + "</h2>";
+      if (!pays.length) h += '<div class="empty">' + esc(t("noPayments")) + "</div>";
+      pays.forEach(function (pp) {
+        h += '<div class="row-item"><div class="grow"><div class="title">' + money(pp.amount) + '</div><div class="meta">' + esc(monthLabel(pp.month)) + " · " + esc(pp.date) + " · " + esc(pp.method) + '</div></div><div class="actions"><button class="btn small ghost" data-receipt="' + pp.id + '">' + esc(t("receipt")) + '</button><button class="btn small danger" data-delpay="' + pp.id + '">' + esc(t("del")) + "</button></div></div>";
+      });
+      h += '<div class="foot"><button type="button" class="btn ghost" data-close="1">' + esc(t("close")) + "</button></div>";
+      openModal(h, true);
+      wireClose(); wireViewActions();
+    }
+
+    /* ================= Export / backup ================= */
+    function exportCsv() {
+      var rows = [["Tenant", "Property", "Unit", "Month", "Rent", "Late fee", "Paid", "Balance", "Status"]];
+      state.tenants.forEach(function (tn) {
+        var p = propById(tn.propertyId); var m = tenantMonth(tn, state.month);
+        rows.push([tn.name, p ? p.name : "", tn.unit, state.month, tn.rent, m.fee, m.paid, m.balance, m.status]);
+      });
+      var csv = rows.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(","); }).join("\n");
+      download("bhara-sathi-" + state.month + ".csv", csv, "text/csv;charset=utf-8");
+    }
+    function backupJson() {
+      var data = { app: "bhara-sathi-web", version: 1, settings: state.settings, currency: state.currency, properties: state.properties, tenants: state.tenants, payments: state.payments, onlinePayments: state.onlinePayments, bills: state.bills, expenses: state.expenses, ads: state.ads, maintenance: state.maintenance };
+      download("bhara-sathi-backup.json", JSON.stringify(data, null, 2), "application/json");
+    }
+
+    /* ================= Actions wiring ================= */
+    function confirmModal(onYes) {
+      openModal('<h2>' + esc(t("del")) + '</h2><p>' + esc(t("confirmDelete")) + '</p>'
+        + '<div class="foot"><button type="button" class="btn ghost" data-close="1">' + esc(t("cancel")) + '</button>'
+        + '<button type="button" class="btn danger" id="cfYes" style="background:var(--red);color:#fff;border-color:var(--red)">' + esc(t("del")) + "</button></div>");
+      wireClose();
+      document.getElementById("cfYes").addEventListener("click", function () { closeModal(); onYes(); });
+    }
+    function askDelete(fn) { confirmModal(function () { fn(); toast(t("deleted")); render(); }); }
+    function wireViewActions() {
+      var v = document.getElementById("view");
+      v.querySelectorAll("[data-pay]").forEach(function (b) { b.addEventListener("click", function () { var tn = tenantById(b.getAttribute("data-pay")); if (tn) payForm(tn); }); });
+      v.querySelectorAll("[data-receipt]").forEach(function (b) { b.addEventListener("click", function () { var p = state.payments.find(function (x) { return x.id === b.getAttribute("data-receipt"); }); if (p) receiptModal(p); }); });
+      modalBox.querySelectorAll("[data-receipt]").forEach(function (b) { b.addEventListener("click", function () { var p = state.payments.find(function (x) { return x.id === b.getAttribute("data-receipt"); }); if (p) receiptModal(p); }); });
+      modalBox.querySelectorAll("[data-delpay]").forEach(function (b) { b.addEventListener("click", function () { var id = b.getAttribute("data-delpay"); askDelete(function () { state.payments = state.payments.filter(function (x) { return x.id !== id; }); closeModal(); }); }); });
+      v.querySelectorAll("[data-history]").forEach(function (b) { b.addEventListener("click", function () { var tn = tenantById(b.getAttribute("data-history")); if (tn) historyModal(tn); }); });
+      v.querySelectorAll("[data-editprop]").forEach(function (b) { b.addEventListener("click", function () { propertyForm(propById(b.getAttribute("data-editprop"))); }); });
+      v.querySelectorAll("[data-delprop]").forEach(function (b) { b.addEventListener("click", function () { var id = b.getAttribute("data-delprop"); askDelete(function () {
+        state.properties = state.properties.filter(function (x) { return x.id !== id; });
+        var gone = state.tenants.filter(function (x) { return x.propertyId === id; }).map(function (x) { return x.id; });
+        state.tenants = state.tenants.filter(function (x) { return x.propertyId !== id; });
+        state.payments = state.payments.filter(function (x) { return gone.indexOf(x.tenantId) === -1; });
+      }); }); });
+      v.querySelectorAll("[data-addtenant]").forEach(function (b) { b.addEventListener("click", function () { tenantForm(null, b.getAttribute("data-addtenant")); }); });
+      v.querySelectorAll("[data-edittenant]").forEach(function (b) { b.addEventListener("click", function () { tenantForm(tenantById(b.getAttribute("data-edittenant")), null); }); });
+      v.querySelectorAll("[data-deltenant]").forEach(function (b) { b.addEventListener("click", function () { var id = b.getAttribute("data-deltenant"); askDelete(function () {
+        state.tenants = state.tenants.filter(function (x) { return x.id !== id; });
+        state.payments = state.payments.filter(function (x) { return x.tenantId !== id; });
+        state.onlinePayments = state.onlinePayments.filter(function (x) { return x.tenantId !== id; });
+        state.maintenance = state.maintenance.filter(function (x) { return x.tenantId !== id; });
+      }); }); });
+      v.querySelectorAll("[data-delbill]").forEach(function (b) { b.addEventListener("click", function () {
+        var parts = b.getAttribute("data-delbill").split(":"); var id = parts[1];
+        askDelete(function () { if (parts[0] === "bill") state.bills = state.bills.filter(function (x) { return x.id !== id; }); else state.expenses = state.expenses.filter(function (x) { return x.id !== id; }); });
+      }); });
+      v.querySelectorAll("[data-delad]").forEach(function (b) { b.addEventListener("click", function () { var id = b.getAttribute("data-delad"); askDelete(function () { state.ads = state.ads.filter(function (x) { return x.id !== id; }); }); }); });
+      v.querySelectorAll("[data-confirm]").forEach(function (b) { b.addEventListener("click", function () {
+        var o = state.onlinePayments.find(function (x) { return x.id === b.getAttribute("data-confirm"); });
+        if (!o) return;
+        o.status = "confirmed";
+        state.payments.push({ id: uid("pay"), tenantId: o.tenantId, month: o.month, amount: o.amount, date: todayISO(), method: o.method, note: "TrxID " + o.trxId });
+        toast(t("confirmedMsg")); render();
+      }); });
+      v.querySelectorAll("[data-reject]").forEach(function (b) { b.addEventListener("click", function () {
+        var o = state.onlinePayments.find(function (x) { return x.id === b.getAttribute("data-reject"); });
+        if (o) { o.status = "rejected"; toast(t("rejectedMsg")); render(); }
+      }); });
+      v.querySelectorAll("[data-mnt]").forEach(function (b) { b.addEventListener("click", function () {
+        var parts = b.getAttribute("data-mnt").split(":");
+        var r = state.maintenance.find(function (x) { return x.id === parts[0]; });
+        if (r) { r.status = parts[1]; toast(t("saved")); render(); }
+      }); });
+      v.querySelectorAll("[data-btab]").forEach(function (b) { b.addEventListener("click", function () { state.bazaarTab = b.getAttribute("data-btab"); render(); }); });
+      v.querySelectorAll("[data-act]").forEach(function (b) { b.addEventListener("click", function () {
+        var a = b.getAttribute("data-act");
+        if (a === "login") authModal("login");
+        else if (a === "register") authModal("register");
+        else if (a === "verify") authModal("verify");
+        else if (a === "logout") doLogout();
+        else if (a === "addProperty") propertyForm(null);
+        else if (a === "addTenant") tenantForm(null, null);
+        else if (a === "addBill") billForm();
+        else if (a === "addAd") adForm();
+        else if (a === "csv") exportCsv();
+        else if (a === "backup") backupJson();
+        else if (a === "import") document.getElementById("importFile").click();
+        else if (a === "clearSample") {
+          confirmModal(function () {
+            state.properties = []; state.tenants = []; state.payments = []; state.onlinePayments = [];
+            state.bills = []; state.expenses = []; state.ads = []; state.maintenance = [];
+            state.sample = false; state.tenantPick = null;
+            toast(t("cleared")); render();
+          });
+        }
+      }); });
+      var mi = document.getElementById("monthInput");
+      if (mi) mi.addEventListener("change", function () { if (mi.value) { state.month = mi.value; render(); } });
+      var ts = document.getElementById("tenantSearch");
+      if (ts) ts.addEventListener("input", function () {
+        var q = ts.value.toLowerCase();
+        document.querySelectorAll("#tenantList [data-search]").forEach(function (c) { c.style.display = c.getAttribute("data-search").indexOf(q) === -1 ? "none" : ""; });
+      });
+      var pick = document.getElementById("tenantPickSel");
+      if (pick) pick.addEventListener("change", function () { state.tenantPick = pick.value; render(); });
+      var trxF = document.getElementById("trxForm");
+      if (trxF) trxF.addEventListener("submit", function (e) {
+        e.preventDefault();
+        state.onlinePayments.push({ id: uid("onl"), tenantId: state.tenantPick, month: state.month, amount: num("trxAmount"), method: val("trxMethod"), trxId: val("trxId"), status: "pending", date: todayISO() });
+        toast(t("trxSent")); render();
+      });
+      var mntF = document.getElementById("mntForm");
+      if (mntF) mntF.addEventListener("submit", function (e) {
+        e.preventDefault();
+        state.maintenance.push({ id: uid("mnt"), tenantId: state.tenantPick, subject: val("mntSubject"), details: val("mntDetails"), status: "new", date: todayISO() });
+        toast(t("maintSent")); render();
+      });
+      var feeF = document.getElementById("feeForm");
+      if (feeF) feeF.addEventListener("submit", function (e) {
+        e.preventDefault();
+        state.settings.lateFee = num("setFee"); state.settings.graceDays = num("setGrace"); state.settings.dueDay = Math.min(28, Math.max(1, num("setDue") || 10));
+        toast(t("saved")); render();
+      });
+      var pnF = document.getElementById("payNumForm");
+      if (pnF) pnF.addEventListener("submit", function (e) {
+        e.preventDefault();
+        state.settings.bkash = val("pnBkash"); state.settings.nagad = val("pnNagad"); state.settings.rocket = val("pnRocket");
+        state.settings.upi = val("pnUpi"); state.settings.bank = val("pnBank");
+        toast(t("saved")); render();
+      });
+    }
+
+    /* ================= Render & init ================= */
+    var VIEWS = { dashboard: viewDashboard, properties: viewProperties, tenants: viewTenants, payments: viewPayments, bills: viewBills, reports: viewReports, bazaar: viewBazaar, tenantView: viewTenant, settings: viewSettings };
+    function render() {
+      renderNav();
+      renderAccount();
+      document.getElementById("view").innerHTML = VIEWS[state.view]();
+      wireViewActions();
+      document.documentElement.lang = state.lang === "bn" ? "bn" : "en";
+      scheduleCloudSave();
+    }
+    function fillCurrency() {
+      var opts = CURRENCIES.map(function (c) { return '<option value="' + c.code + '"' + (c.code === state.currency ? " selected" : "") + ">" + esc(c.label) + "</option>"; }).join("");
+      document.getElementById("curSel").innerHTML = opts;
+      document.getElementById("curSelM").innerHTML = opts;
+    }
+    function bindSel(id, fn) { var el = document.getElementById(id); if (el) el.addEventListener("change", function () { fn(el.value); }); }
+    bindSel("langSel", function (v) { state.lang = v; document.getElementById("langSelM").value = v; render(); });
+    bindSel("langSelM", function (v) { state.lang = v; document.getElementById("langSel").value = v; render(); });
+    bindSel("curSel", function (v) { state.currency = v; document.getElementById("curSelM").value = v; render(); });
+    bindSel("curSelM", function (v) { state.currency = v; document.getElementById("curSel").value = v; render(); });
+    document.getElementById("importFile").addEventListener("change", function (e) {
+      var f = e.target.files[0]; if (!f) return;
+      var r = new FileReader();
+      r.onload = function () {
+        try {
+          var d = JSON.parse(r.result);
+          if (d.app !== "bhara-sathi-web") throw new Error("bad file");
+          state.settings = d.settings || state.settings;
+          state.currency = d.currency || state.currency;
+          state.properties = d.properties || []; state.tenants = d.tenants || [];
+          state.payments = d.payments || []; state.onlinePayments = d.onlinePayments || [];
+          state.bills = d.bills || []; state.expenses = d.expenses || [];
+          state.ads = d.ads || []; state.maintenance = d.maintenance || [];
+          state.sample = false;
+          state.tenantPick = state.tenants.length ? state.tenants[0].id : null;
+          fillCurrency(); toast(t("imported")); render();
+        } catch (err) { toast("Import failed — not a Bhara Sathi backup file"); }
+      };
+      r.readAsText(f);
+      e.target.value = "";
+    });
+    fillCurrency();
+    render();
+    </script>
+  </body>
+</html>
