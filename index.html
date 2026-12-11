@@ -69,9 +69,15 @@
         background: var(--accent);
         color: #eaf5ec;
         display: flex; flex-direction: column;
-        position: sticky; top: 0; height: 100vh;
+        position: sticky; top: 0; height: 100vh; height: 100dvh;
+        overflow-y: auto; overscroll-behavior: contain;
+        scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.35) transparent;
         padding: 20px 14px;
       }
+      .sidebar > * { flex-shrink: 0; }
+      .sidebar::-webkit-scrollbar { width: 6px; }
+      .sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,.35); border-radius: 999px; }
+      .sidebar::-webkit-scrollbar-track { background: transparent; }
       .brand { padding: 2px 8px 16px; border-bottom: 1px solid rgba(255,255,255,.18); margin-bottom: 14px; }
       .brand .bn { font-family: "Archivo", "Hind Siliguri", sans-serif; font-weight: 800; font-size: 26px; letter-spacing: .2px; color: #fff; }
       .brand .tag { font-size: 13px; color: #bcd8c0; margin-top: 2px; }
