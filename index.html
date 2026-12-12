@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>Bhara Sathi — ভাড়া সাথী</title>
+    <title>Bhara Sathi</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Archivo:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -287,7 +287,7 @@
     <div class="layout">
       <aside class="sidebar">
         <div class="brand">
-          <div class="bn">ভাড়া সাথী</div>
+          <div class="bn" data-i18n="appName">Bhara Sathi</div>
           <div class="tag" data-i18n="tagline">Rent manager for landlords</div>
         </div>
         <div class="acct" id="acctSide"></div>
@@ -305,7 +305,7 @@
       </aside>
 
       <header class="topbar">
-        <div class="bn">ভাড়া সাথী · Bhara Sathi</div>
+        <div class="bn" data-i18n="appName">Bhara Sathi</div>
         <div class="row">
           <select id="langSelM" aria-label="Language">
             <option value="en">English</option>
@@ -334,6 +334,7 @@
     /* ================= i18n ================= */
     var I18N = {
       en: {
+        appName: "Bhara Sathi",
         tagline: "Rent manager for landlords",
         sideFoot: "Your data stays in this page. Use Settings → Backup to keep a copy.",
         dashboard: "Dashboard", properties: "Properties", tenants: "Tenants",
@@ -423,6 +424,7 @@
         pwShort: "Password must be at least 6 characters."
       },
       bn: {
+        appName: "ভাড়া সাথী",
         tagline: "বাড়িওয়ালাদের জন্য ভাড়া ব্যবস্থাপক",
         sideFoot: "আপনার তথ্য এই পেজেই থাকে। কপি রাখতে Settings → Backup ব্যবহার করুন।",
         dashboard: "ড্যাশবোর্ড", properties: "প্রপার্টি", tenants: "ভাড়াটিয়া",
@@ -1337,7 +1339,7 @@
       var lines = [
         "================================",
         "        " + t("rentReceipt"),
-        "        Bhara Sathi · ভাড়া সাথী",
+        "        " + t("appName"),
         "================================",
         t("date") + ": " + pay.date,
         t("receivedFrom") + ": " + (tn ? tn.name : "—"),
@@ -1357,7 +1359,7 @@
     }
     function receiptModal(pay) {
       var txt = receiptText(pay);
-      openModal('<h2>' + esc(t("rentReceipt")) + '</h2><div class="receipt"><div class="r-head"><div class="shop">ভাড়া সাথী · Bhara Sathi</div><div class="hint">' + esc(t("rentReceipt")) + '</div></div><pre style="white-space:pre-wrap;font:inherit;margin:0">' + esc(txt.split("\n").slice(4).join("\n")) + '</pre></div>'
+      openModal('<h2>' + esc(t("rentReceipt")) + '</h2><div class="receipt"><div class="r-head"><div class="shop">' + esc(t("appName")) + '</div><div class="hint">' + esc(t("rentReceipt")) + '</div></div><pre style="white-space:pre-wrap;font:inherit;margin:0">' + esc(txt.split("\n").slice(4).join("\n")) + '</pre></div>'
         + '<div class="foot"><button type="button" class="btn ghost" data-close="1">' + esc(t("close")) + '</button>'
         + '<button type="button" class="btn ghost" id="rcCopy">' + esc(t("copy")) + '</button>'
         + '<button type="button" class="btn" id="rcDl">⬇ ' + esc(t("download")) + "</button></div>", true);
@@ -1513,6 +1515,7 @@
       document.getElementById("view").innerHTML = VIEWS[state.view]();
       wireViewActions();
       document.documentElement.lang = state.lang === "bn" ? "bn" : "en";
+      document.title = t("appName") + " — " + t("tagline");
       scheduleCloudSave();
     }
     function fillCurrency() {
